@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Booking — Flowcharts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.2.0/dist/tabler-icons.min.css">
+<style>
+  :root{
+    --crimson:#C11558; --crimson-soft:#FCE7EE; --navy:#1B2A5C; --pink:#F3B8C5;
+    --sky:#EAF1FB; --sky-2:#DCEBF7; --bg:#F6F8FC; --muted:#8A93A8;
+    --line:#EDF0F6; --line-2:#E2E8F2;
+    --green:#16A34A; --green-bg:#E9F8EF; --amber:#D97706; --amber-bg:#FEF3E2; --red:#DC2626; --red-bg:#FCECEC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Kanit',sans-serif;background:#EEF2F8;color:var(--navy);padding:36px 18px 70px}
+  .title{text-align:center;font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:var(--navy)}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-top:6px}
+  .tabbar{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:20px auto 8px}
+  .tab{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:10px 20px;border-radius:999px;background:#fff;border:1px solid var(--line-2);color:var(--navy);text-decoration:none}
+  .tab i{font-size:17px} .tab.on{background:var(--crimson);color:#fff;border-color:transparent}
+
+  .legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px auto 36px;font-size:12px;color:var(--muted)}
+  .lg{display:flex;align-items:center;gap:6px} .lgb{width:16px;height:14px;border-radius:4px}
+
+  .sec{max-width:1080px;margin:0 auto 52px}
+  .sec-h{display:flex;align-items:center;gap:11px;margin-bottom:22px;justify-content:center}
+  .sec-h .no{width:34px;height:34px;border-radius:10px;background:var(--crimson);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:16px}
+  .sec-h h2{font-size:20px;font-weight:600;color:var(--navy)}
+
+  .flow{max-width:440px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch}
+  .node{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;display:flex;align-items:center;gap:12px}
+  .node .ic{width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--sky);color:var(--navy)}
+  .node .tt{font-weight:600;font-size:14px;color:var(--navy);line-height:1.3} .node .ds{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .n-start{background:var(--crimson);color:#fff;border:none;justify-content:center;font-weight:700;border-radius:999px}
+  .n-start .tt{color:#fff}
+  .n-end{background:var(--navy);color:#fff;border:none;justify-content:center;font-weight:700;border-radius:999px}
+  .n-end .tt{color:#fff}
+  .n-io .ic{background:var(--crimson-soft);color:var(--crimson)}
+  .n-admin{border-color:var(--navy);border-width:1.5px} .n-admin .ic{background:var(--navy);color:#fff}
+  .ar{height:26px;display:flex;align-items:center;justify-content:center;color:#C4CAD6;font-size:20px}
+
+  .dec{background:var(--amber-bg);border:1.5px solid #F4C780;border-radius:14px;padding:12px 15px;display:flex;align-items:center;gap:12px}
+  .dec .ic{width:38px;height:38px;border-radius:11px;flex:none;background:var(--amber);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+  .dec .tt{font-weight:600;font-size:14px;color:#92400E} .dec .ds{font-size:11.5px;color:#B4863A;margin-top:2px}
+  .outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .out{border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.4}
+  .out .lb{font-weight:600;font-size:11px;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;margin-bottom:6px}
+  .out.no{background:var(--red-bg)} .out.no .lb{background:#F6C7C7;color:var(--red)} .out.no .tx{color:#8a1f1f}
+  .out.yes{background:var(--green-bg)} .out.yes .lb{background:#BBE9CB;color:var(--green)} .out.yes .tx{color:#15603a}
+
+  .roles{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;max-width:1040px;margin:0 auto}
+  .lane{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+  .lane .lh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .lane .lh .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
+  .lane .lh .nm{font-weight:600;font-size:15px;color:var(--navy)} .lane .lh .rl{font-size:11px;color:var(--muted)}
+  .lane ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .lane li{display:flex;gap:9px;font-size:12.5px;color:var(--navy);line-height:1.35;align-items:flex-start}
+  .lane li .s{font-family:'Sora',sans-serif;font-weight:700;font-size:11px;color:var(--crimson);flex:none;width:16px}
+  .lanear{display:flex;align-items:center;justify-content:center;color:var(--crimson);font-size:26px}
+
+  .states{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:980px;margin:0 auto}
+  .st{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:500;color:var(--navy)}
+  .st .d{width:9px;height:9px;border-radius:50%}
+  .st.cur{background:var(--crimson);color:#fff;border-color:transparent}
+  .star{color:#C4CAD6;font-size:18px}
+  .note{max-width:620px;margin:16px auto 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:12.5px;color:var(--navy);display:flex;gap:10px;align-items:flex-start}
+  .note i{color:var(--crimson);font-size:18px;flex:none}
+</style>
+</head>
+<body>
+
+<h1 class="title">One Booking — Flowcharts</h1>
+<p class="sub">ผังกระบวนการทำงานทั้งระบบ · รถสุขา + ห้องประชุม · อบจ. เชียงใหม่</p>
+<div class="tabbar">
+  <a class="tab" href="OneBooking_1_รถสุขา.html"><i class="ti ti-truck-delivery"></i> รถสุขา</a>
+  <a class="tab" href="OneBooking_2_ห้องประชุม.html"><i class="ti ti-building"></i> ห้องประชุม</a>
+  <a class="tab" href="OneBooking_3_Admin.html"><i class="ti ti-layout-dashboard"></i> Admin</a>
+  <a class="tab on" href="OneBooking_4_Flowcharts.html"><i class="ti ti-sitemap"></i> Flowcharts</a>
+</div>
+<div class="legend">
+  <div class="lg"><span class="lgb" style="background:var(--crimson)"></span> เริ่ม / ผู้ใช้</div>
+  <div class="lg"><span class="lgb" style="background:var(--sky);border:1px solid var(--line-2)"></span> ขั้นตอน</div>
+  <div class="lg"><span class="lgb" style="background:var(--navy)"></span> เจ้าหน้าที่ / Admin</div>
+  <div class="lg"><span class="lgb" style="background:var(--amber)"></span> จุดตัดสินใจ</div>
+</div>
+
+<!-- ============ FC1 — OVERVIEW 3 ROLES ============ -->
+<div class="sec">
+  <div class="sec-h"><span class="no">1</span><h2>ภาพรวมระบบ — 3 บทบาทหลัก</h2></div>
+  <div class="roles">
+    <div class="lane">
+      <div class="lh"><span class="ic" style="background:var(--crimson)"><i class="ti ti-user"></i></span><div><div class="nm">ผู้ใช้บริการ</div><div class="rl">User</div></div></div>
+      <ol>
+        <li><span class="s">01</span>Login (LINE / OTP)</li>
+        <li><span class="s">02</span>ดูปฏิทิน / เลือกบริการ</li>
+        <li><span class="s">03</span>กรอกฟอร์ม + แนบเอกสาร</li>
+        <li><span class="s">04</span>ส่งคำขอ</li>
+        <li><span class="s">05</span>ชำระเงิน + แนบสลิป</li>
+        <li><span class="s">06</span>รับบริการ + ประเมินผล</li>
+      </ol>
+    </div>
+    <div class="lanear"><i class="ti ti-arrow-right"></i></div>
+    <div class="lane">
+      <div class="lh"><span class="ic" style="background:var(--navy)"><i class="ti ti-clipboard-check"></i></span><div><div class="nm">เจ้าหน้าที่ อบจ.</div><div class="rl">Admin</div></div></div>
+      <ol>
+        <li><span class="s">01</span>รับคำขอใหม่</li>
+        <li><span class="s">02</span>ตรวจเอกสาร + ความว่าง</li>
+        <li><span class="s">03</span>อนุมัติ / ปฏิเสธ</li>
+        <li><span class="s">04</span>Assign รถ + คำนวณยอด</li>
+        <li><span class="s">05</span>ยืนยันรับเงิน</li>
+        <li><span class="s">06</span>ยกเลิก + รายงาน/LPA</li>
+      </ol>
+    </div>
+    <div class="lanear"><i class="ti ti-arrow-right"></i></div>
+    <div class="lane">
+      <div class="lh"><span class="ic" style="background:var(--pink);color:var(--navy)"><i class="ti ti-truck-delivery"></i></span><div><div class="nm">เจ้าหน้าที่ภาคสนาม</div><div class="rl">Field</div></div></div>
+      <ol>
+        <li><span class="s">01</span>รับแจ้งงาน (LINE/SMS)</li>
+        <li><span class="s">02</span>ดูรายละเอียด + จุดจอด</li>
+        <li><span class="s">03</span>เตรียมรถ + เดินทาง</li>
+        <li><span class="s">04</span>ให้บริการ ณ สถานที่</li>
+        <li><span class="s">05</span>ถ่ายรูป + ปักหมุด GPS</li>
+        <li><span class="s">06</span>ปิดงาน</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FC2 — รถสุขา ============ -->
+<div class="sec">
+  <div class="sec-h"><span class="no">2</span><h2>กระบวนการจองรถสุขาเคลื่อนที่</h2></div>
+  <div class="flow">
+    <div class="node n-start"><div class="tt">เริ่ม · เข้าสู่ระบบ (LINE / OTP)</div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-calendar"></i></span><div><div class="tt">ดูปฏิทิน · เลือกวันที่</div><div class="ds">ทุกวันแสดงว่าง · เลือกวันที่ต้องการ</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-forms"></i></span><div><div class="tt">กรอกฟอร์ม 4 Step</div><div class="ds">ประเภทหน่วยงาน · งาน · จำนวนคน · สถานที่ · ปักหมุด · ถ่ายรูปจุดจอด</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-file-text"></i></span><div><div class="tt">แนบหนังสือราชการ → ส่งคำขอ</div><div class="ds">เห็นค่าบริการโดยประมาณก่อนส่ง</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-admin"><span class="ic"><i class="ti ti-search"></i></span><div><div class="tt">Admin ตรวจสอบเอกสาร</div><div class="ds">เจ้าหน้าที่ อบจ.</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="dec"><span class="ic"><i class="ti ti-git-branch"></i></span><div><div class="tt">อนุมัติหรือไม่?</div><div class="ds">ตรวจเอกสาร + ความพร้อมของรถ</div></div></div>
+    <div class="outs">
+      <div class="out no"><span class="lb"><i class="ti ti-x"></i> ไม่อนุมัติ</span><div class="tx">ปฏิเสธ + เลือกเหตุผล → แจ้งผู้ขอ → จบ</div></div>
+      <div class="out yes"><span class="lb"><i class="ti ti-check"></i> อนุมัติ</span><div class="tx">Assign รถ (อบจ.เลือกให้) + คำนวณค่าน้ำมันจากระยะทาง → ดำเนินการต่อ</div></div>
+    </div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-credit-card"></i></span><div><div class="tt">ชำระเงิน 3 ช่องทาง + แนบสลิป</div><div class="ds">ค่าธรรมเนียม → อบจ. · ค่าน้ำมัน + เบี้ยเลี้ยง → เจ้าหน้าที่</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-admin"><span class="ic"><i class="ti ti-checks"></i></span><div><div class="tt">Admin ยืนยันรับเงิน → ยืนยันการจอง</div><div class="ds">แจ้งเจ้าหน้าที่ภาคสนาม</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node"><span class="ic" style="background:var(--pink);color:var(--navy)"><i class="ti ti-map-pin"></i></span><div><div class="tt">วันงาน · ให้บริการ + ถ่ายรูป/ปักหมุด</div><div class="ds">Field Staff ปิดงาน</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-star"></i></span><div><div class="tt">ผู้ใช้ประเมินผล + แบบ LPA</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-end"><div class="tt">เสร็จสิ้น</div></div>
+  </div>
+  <div class="note"><i class="ti ti-arrow-back-up"></i><div><b>กรณียกเลิกหลังจอง:</b> ผู้ใช้/อบจ. ขอยกเลิก → Admin กดยกเลิกการจอง → ระบบแจ้งผู้ขอ → เริ่มขั้นตอนคืนเงินตามนโยบาย</div></div>
+</div>
+
+<!-- ============ FC3 — ห้องประชุม ============ -->
+<div class="sec">
+  <div class="sec-h"><span class="no">3</span><h2>กระบวนการจองห้องประชุม</h2></div>
+  <div class="flow">
+    <div class="node n-start"><div class="tt">เริ่ม · เข้าสู่ระบบ (LINE / OTP)</div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-building"></i></span><div><div class="tt">เลือกห้อง (Step 1)</div><div class="ds">เห็นความจุ + อัตราค่าบริการตามระเบียบ</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-clock-hour-9"></i></span><div><div class="tt">เลือกวัน + ช่วงเวลา (Step 2)</div><div class="ds">ครึ่งวัน / เต็มวัน · ระบบกันจองชน</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-clipboard-text"></i></span><div><div class="tt">รายละเอียด + อุปกรณ์ (Step 3)</div><div class="ds">วัตถุประสงค์ · จำนวนคน · โปรเจกเตอร์/ไมค์</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-file-text"></i></span><div><div class="tt">แนบหนังสือขอใช้ห้อง → ส่งคำขอ (Step 4)</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="dec"><span class="ic"><i class="ti ti-git-branch"></i></span><div><div class="tt">อนุมัติหรือไม่?</div><div class="ds">ตรวจเอกสาร + เช็กห้องว่าง ไม่ชนการจองอื่น</div></div></div>
+    <div class="outs">
+      <div class="out no"><span class="lb"><i class="ti ti-x"></i> ไม่อนุมัติ</span><div class="tx">ปฏิเสธ + เลือกเหตุผล → แจ้งผู้ขอ → จบ</div></div>
+      <div class="out yes"><span class="lb"><i class="ti ti-check"></i> อนุมัติ</span><div class="tx">แจ้งยอดค่าบริการห้อง → ดำเนินการต่อ</div></div>
+    </div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-credit-card"></i></span><div><div class="tt">ชำระค่าบริการห้อง + แนบสลิป</div><div class="ds">โอนเข้าบัญชี อบจ.</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-admin"><span class="ic"><i class="ti ti-checks"></i></span><div><div class="tt">Admin ยืนยัน → ยืนยันการใช้ห้อง</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node"><span class="ic" style="background:var(--pink);color:var(--navy)"><i class="ti ti-door"></i></span><div><div class="tt">ใช้ห้องตามวัน-เวลา</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-io"><span class="ic"><i class="ti ti-star"></i></span><div><div class="tt">ประเมินผลการใช้ห้อง + LPA</div></div></div>
+    <div class="ar"><i class="ti ti-chevron-down"></i></div>
+    <div class="node n-end"><div class="tt">เสร็จสิ้น</div></div>
+  </div>
+</div>
+
+<!-- ============ FC4 — STATUS ============ -->
+<div class="sec">
+  <div class="sec-h"><span class="no">4</span><h2>สถานะการจอง (Booking Status)</h2></div>
+  <div class="states">
+    <span class="st"><span class="d" style="background:var(--muted)"></span>ร่างคำขอ</span><i class="ti ti-arrow-right star"></i>
+    <span class="st"><span class="d" style="background:var(--amber)"></span>ส่งคำขอ</span><i class="ti ti-arrow-right star"></i>
+    <span class="st"><span class="d" style="background:var(--amber)"></span>กำลังตรวจสอบ</span><i class="ti ti-arrow-right star"></i>
+    <span class="st cur"><span class="d" style="background:#fff"></span>อนุมัติแล้ว</span><i class="ti ti-arrow-right star"></i>
+    <span class="st"><span class="d" style="background:var(--crimson)"></span>รอชำระเงิน</span><i class="ti ti-arrow-right star"></i>
+    <span class="st"><span class="d" style="background:var(--crimson)"></span>แนบสลิปแล้ว</span><i class="ti ti-arrow-right star"></i>
+    <span class="st"><span class="d" style="background:var(--green)"></span>ยืนยันแล้ว</span><i class="ti ti-arrow-right star"></i>
+    <span class="st"><span class="d" style="background:var(--green)"></span>วันให้บริการ</span><i class="ti ti-arrow-right star"></i>
+    <span class="st"><span class="d" style="background:var(--navy)"></span>เสร็จสิ้น</span><i class="ti ti-arrow-right star"></i>
+    <span class="st"><span class="d" style="background:var(--navy)"></span>ประเมินแล้ว</span>
+  </div>
+  <div class="note"><i class="ti ti-alert-triangle"></i><div><b>สถานะแยก:</b> <b style="color:var(--amber)">รอข้อมูลเพิ่ม</b> (Admin ขอเอกสารเพิ่ม) · <b style="color:var(--red)">ปฏิเสธ / ยกเลิก</b> (พร้อมเหตุผล → คืนเงินถ้าชำระแล้ว) — เกิดได้ระหว่างทางก่อนถึง "เสร็จสิ้น"</div></div>
+</div>
+
+</body>
+</html>

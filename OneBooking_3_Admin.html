@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Booking — Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.2.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+
+<h1 class="showcase-title">Admin Dashboard</h1>
+<p class="showcase-sub">One Booking · ฝั่งเจ้าหน้าที่ อบจ. เชียงใหม่</p>
+<div class="tabbar">
+  <a class="tab" href="OneBooking_1_รถสุขา.html"><i class="ti ti-truck-delivery"></i> รถสุขา</a>
+  <a class="tab" href="OneBooking_2_ห้องประชุม.html"><i class="ti ti-building"></i> ห้องประชุม</a>
+  <a class="tab on" href="OneBooking_3_Admin.html"><i class="ti ti-layout-dashboard"></i> Admin</a>
+  <a class="tab" href="OneBooking_4_Flowcharts.html"><i class="ti ti-sitemap"></i> Flowcharts</a>
+</div>
+<div class="flowbar">
+  <span class="fb new">Super Admin · ดูทุกประเภท</span><span class="fb new">Admin · เฉพาะประเภทตน</span><span class="fb">อนุมัติ / ปฏิเสธ</span>
+  <span class="fb">จัดการ Fleet + ห้อง</span><span class="fb">รายงาน + LPA</span>
+</div>
+
+<div class="grid">
+
+  <!-- 1 DASHBOARD -->
+  <div class="wrap">
+    <span class="label">1 — Super Admin · ภาพรวมทั้งหมด<span class="badge">v2</span></span>
+    <span class="sublabel">เห็นทุกประเภทการจอง (รถสุขา + ห้องประชุม)</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="logo">Admin <b>Panel</b></div><span class="pill" style="background:var(--navy);color:#fff;font-size:10px"><i class="ti ti-shield-check"></i> Super Admin</span></div>
+      <div class="body">
+        <div style="background:var(--sky);border-radius:11px;padding:9px 12px;margin-top:6px;font-size:11px;color:var(--navy)"><i class="ti ti-eye" style="vertical-align:-2px;color:var(--crimson)"></i> มุมมอง Super Admin · เห็นทั้งรถสุขาและห้องประชุม</div>
+        <div style="font-size:12px;color:var(--muted);padding:8px 2px 4px">ภาพรวมทุกประเภท · มิถุนายน 2569</div>
+        <div class="stat">
+          <div class="sc"><div class="n">47</div><div class="l">การจองทั้งหมด</div></div>
+          <div class="sc"><div class="n" style="color:var(--amber)">8</div><div class="l">รอดำเนินการ</div></div>
+          <div class="sc"><div class="n" style="color:var(--green)">35</div><div class="l">อนุมัติแล้ว</div></div>
+          <div class="sc"><div class="n" style="color:var(--navy);font-size:19px">฿141,000</div><div class="l">รายได้เดือนนี้</div></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-status-change"></i> สถานะ Fleet & ห้อง — วันนี้</div>
+          <div class="frow"><span class="fdot" style="background:var(--green)"></span><div style="flex:1"><div class="h" style="font-size:12.5px">รถสุขา คัน 1 · กข-1111</div><div class="sub">ว่าง — พร้อมใช้งาน</div></div></div>
+          <div class="frow"><span class="fdot" style="background:var(--crimson)"></span><div style="flex:1"><div class="h" style="font-size:12.5px">รถสุขา คัน 2 · กข-2222</div><div class="sub">ถูกจอง — งาน 700 ปี</div></div></div>
+          <div class="frow"><span class="fdot" style="background:var(--green)"></span><div style="flex:1"><div class="h" style="font-size:12.5px">ห้องประชุมสภา ชั้น 3</div><div class="sub">ว่าง — ช่วงบ่าย</div></div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="ctitle" style="margin-bottom:0"><i class="ti ti-clock-hour-4"></i> รอการอนุมัติ</div><span class="pill p-amber">8 รายการ</span></div>
+          <div class="bcard" style="margin-top:11px">
+            <div class="bh"><div><div class="bid">OB-2569-04821</div><div class="bnm">โรงเรียน อบจ. เชียงใหม่</div><div class="bdt"><i class="ti ti-calendar"></i>18 มิ.ย. · <i class="ti ti-truck-delivery"></i>รถสุขา</div></div><span class="pill p-pink">ใหม่</span></div>
+            <div class="bact"><button class="ab ab-v"><i class="ti ti-file"></i>เอกสาร</button><button class="ab ab-y"><i class="ti ti-check"></i>อนุมัติ</button><button class="ab ab-n"><i class="ti ti-x"></i>ปฏิเสธ</button></div>
+          </div>
+          <div class="bcard" style="border-left-color:var(--navy)">
+            <div class="bh"><div><div class="bid">RM-2569-00318</div><div class="bnm">ประชุมสภา ครั้งที่ 3</div><div class="bdt"><i class="ti ti-clock"></i>23 มิ.ย. · <i class="ti ti-building"></i>ห้องสภา ชั้น 3</div></div><span class="pill p-pink">ใหม่</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="ctitle" style="margin-bottom:0"><i class="ti ti-calendar-check"></i> งานที่ยืนยันแล้ว</div><span class="pill p-green">35 รายการ</span></div>
+          <div class="bcard" style="border-left-color:var(--green);margin-top:11px">
+            <div class="bh"><div><div class="bid">OB-2569-03914</div><div class="bnm">งานกีฬาสีชุมชน</div><div class="bdt"><i class="ti ti-calendar"></i>5 มิ.ย. · <i class="ti ti-truck-delivery"></i>รถสุขา คัน 2</div></div><span class="pill p-green">ยืนยันแล้ว</span></div>
+            <div class="bact"><button class="ab ab-v"><i class="ti ti-eye"></i>ดู</button><button class="ab ab-n"><i class="ti ti-ban"></i>ยกเลิกการจอง</button></div>
+          </div>
+          <div style="font-size:10.5px;color:var(--muted);margin-top:8px"><i class="ti ti-info-circle" style="vertical-align:-2px"></i> ยกเลิกได้กรณีงานถูกยกเลิกหลังจองแล้ว — ระบบแจ้งผู้ขอ + เริ่มขั้นตอนคืนเงิน</div>
+        </div>
+      </div>
+      <div class="bnav"><div class="ni on"><i class="ti ti-chart-bar"></i><span class="l">ภาพรวม</span></div><div class="ni"><i class="ti ti-clipboard-list"></i><span class="l">การจอง</span></div><div class="ni"><i class="ti ti-truck"></i><span class="l">Fleet</span></div><div class="ni"><i class="ti ti-report"></i><span class="l">รายงาน</span></div></div>
+    </div>
+  </div>
+
+  <!-- 2 ADMIN SCOPED รถสุขา -->
+  <div class="wrap">
+    <span class="label">2 — Admin · ผู้ดูแลรถสุขา<span class="badge">v2</span></span>
+    <span class="sublabel">เห็นเฉพาะงานประเภทรถสุขา</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="logo">Admin <b>Panel</b></div><span class="pill p-pink" style="font-size:10px"><i class="ti ti-truck-delivery"></i> ผู้ดูแลรถสุขา</span></div>
+      <div class="body">
+        <div style="background:var(--crimson-soft);border-radius:11px;padding:9px 12px;margin-top:6px;font-size:11px;color:var(--crimson)"><i class="ti ti-lock" style="vertical-align:-2px"></i> ผู้ดูแลประเภท: รถสุขา · ไม่เห็นงานห้องประชุม</div>
+        <div style="font-size:12px;color:var(--muted);padding:8px 2px 4px">เฉพาะงานรถสุขา · มิถุนายน 2569</div>
+        <div class="stat">
+          <div class="sc"><div class="n">28</div><div class="l">งานรถสุขา</div></div>
+          <div class="sc"><div class="n" style="color:var(--amber)">5</div><div class="l">รออนุมัติ</div></div>
+          <div class="sc"><div class="n" style="color:var(--green)">21</div><div class="l">อนุมัติแล้ว</div></div>
+          <div class="sc"><div class="n" style="color:var(--navy);font-size:19px">฿39,000</div><div class="l">รายได้รถสุขา</div></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-truck"></i> Fleet รถสุขา — วันนี้</div>
+          <div class="frow"><span class="fdot" style="background:var(--green)"></span><div style="flex:1"><div class="h" style="font-size:12.5px">รถสุขา คัน 1 · กข-1111</div><div class="sub">ว่าง — พร้อมใช้งาน</div></div></div>
+          <div class="frow"><span class="fdot" style="background:var(--crimson)"></span><div style="flex:1"><div class="h" style="font-size:12.5px">รถสุขา คัน 2 · กข-2222</div><div class="sub">ถูกจอง — งาน 700 ปี</div></div></div>
+          <div class="frow"><span class="fdot" style="background:var(--amber)"></span><div style="flex:1"><div class="h" style="font-size:12.5px">รถสุขา คัน 3 · กข-3333</div><div class="sub">ซ่อมบำรุง</div></div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="ctitle" style="margin-bottom:0"><i class="ti ti-clock-hour-4"></i> รออนุมัติ (รถสุขา)</div><span class="pill p-amber">5 รายการ</span></div>
+          <div class="bcard" style="margin-top:11px">
+            <div class="bh"><div><div class="bid">OB-2569-04821</div><div class="bnm">โรงเรียน อบจ. เชียงใหม่</div><div class="bdt"><i class="ti ti-calendar"></i>18 มิ.ย. · <i class="ti ti-truck-delivery"></i>รถสุขา</div></div><span class="pill p-pink">ใหม่</span></div>
+            <div class="bact"><button class="ab ab-v"><i class="ti ti-file"></i>เอกสาร</button><button class="ab ab-y"><i class="ti ti-check"></i>อนุมัติ</button><button class="ab ab-n"><i class="ti ti-x"></i>ปฏิเสธ</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav"><div class="ni on"><i class="ti ti-chart-bar"></i><span class="l">ภาพรวม</span></div><div class="ni"><i class="ti ti-clipboard-list"></i><span class="l">งานรถสุขา</span></div><div class="ni"><i class="ti ti-truck"></i><span class="l">Fleet</span></div><div class="ni"><i class="ti ti-report"></i><span class="l">รายงาน</span></div></div>
+    </div>
+  </div>
+
+  <!-- 3 APPROVE TOILET -->
+  <div class="wrap">
+    <span class="label">3 — ตรวจสอบ / อนุมัติ รถสุขา<span class="badge">v2</span></span>
+    <span class="sublabel">Assign รถ + คำนวณค่าน้ำมัน + 3 บัญชี</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">ตรวจสอบการจอง</div></div>
+      <div class="body">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px"><div class="num" style="font-size:15px;font-weight:800;color:var(--navy)">OB-2569-04821</div><span class="pill p-amber">รอตรวจสอบ</span></div>
+          <div class="summ">
+            <div class="srow"><span class="sl2">ผู้จอง</span><span class="sv">นายสมชาย ใจดี</span></div>
+            <div class="srow"><span class="sl2">หน่วยงาน</span><span class="sv">โรงเรียน อบจ. เชียงใหม่</span></div>
+            <div class="srow"><span class="sl2">วันที่</span><span class="sv">18 มิ.ย. 2569</span></div>
+            <div class="srow"><span class="sl2">หนังสือราชการ</span><span class="sv" style="color:var(--green)"><i class="ti ti-circle-check-filled"></i> แนบแล้ว</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-settings-cog"></i> มอบหมาย + คำนวณ</div>
+          <div class="ig"><div class="ilabel">รถที่จัดส่ง</div><select class="input on" style="cursor:pointer"><option>รถสุขา คัน 1 (กข-1111) · 8 กม./ลิตร</option></select></div>
+          <div class="ig"><div class="ilabel">เจ้าหน้าที่ภาคสนาม</div><select class="input" style="cursor:pointer"><option>นายประสิทธิ์ มั่นคง — ว่าง</option></select></div>
+          <div style="background:var(--bg);border-radius:11px;padding:11px 13px;font-size:11.5px;color:var(--navy);line-height:1.7">ระยะ อบจ.เชียงใหม่ → สถานที่ (ไป-กลับ) 40 กม. ÷ 8 × ฿35 = <b style="color:var(--crimson)">฿175 ค่าน้ำมัน</b><br>เบี้ยเลี้ยง ฿240 · ค่าบริการ ฿1,000</div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-cash-banknote"></i> เงื่อนไขการชำระเงิน</div>
+          <div style="font-size:10.5px;color:var(--muted);margin-bottom:10px"><i class="ti ti-info-circle" style="vertical-align:-2px"></i> หน่วยงานภายใน อบจ. = ยกเว้นอัตโนมัติ · หน่วยงานอื่นเลือกเงื่อนไขด้านล่าง</div>
+          <div class="payopt on"><span class="rd"></span><div style="flex:1"><div class="ol">ชำระเต็มจำนวน</div><div class="os">ผู้ขอชำระตามยอดที่คำนวณ</div></div></div>
+          <div class="payopt"><span class="rd"></span><div style="flex:1"><div class="ol">ยกเว้นค่าบริการ</div><div class="os">จ่ายเฉพาะน้ำมัน + เบี้ยเลี้ยง</div></div></div>
+          <div class="payopt"><span class="rd"></span><div style="flex:1"><div class="ol">ยกเว้น 100%</div><div class="os">หน่วยงานภายใน อบจ. · ยืนยันสมบูรณ์ทันที</div></div></div>
+          <div style="background:var(--bg);border-radius:12px;padding:12px 13px;margin-top:11px">
+            <div style="font-size:11px;font-weight:600;color:var(--navy);margin-bottom:8px"><i class="ti ti-calculator" style="color:var(--crimson);vertical-align:-2px"></i> สรุปค่าใช้จ่ายของผู้ขอ (คำนวณอัตโนมัติ)</div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--muted)">ค่าบริการ</span><span style="color:var(--navy);font-weight:600">฿1,000</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--muted)">ค่าน้ำมัน</span><span style="color:var(--navy);font-weight:600">฿175</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">ค่าเบี้ยเลี้ยง</span><span style="color:var(--navy);font-weight:600">฿240</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line-2);margin-top:9px;padding-top:9px"><span style="font-size:12.5px;font-weight:700;color:var(--navy)">ยอดที่ผู้ขอต้องชำระ</span><span class="num" style="font-size:18px;font-weight:800;color:var(--crimson)">฿1,415</span></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:14px"><button class="btn btn-o" style="flex:1;color:var(--red);border-color:#F3C9C9"><i class="ti ti-x"></i> ปฏิเสธ</button><button class="btn btn-p" style="flex:2"><i class="ti ti-check"></i> อนุมัติ + แจ้งยอด</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 APPROVE ROOM -->
+  <div class="wrap">
+    <span class="label">4 — อนุมัติห้องประชุม<span class="badge">v2</span></span>
+    <span class="sublabel">เช็กห้องว่าง + อนุมัติการใช้ห้อง</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">ตรวจสอบการจองห้อง</div></div>
+      <div class="body">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px"><div class="num" style="font-size:15px;font-weight:800;color:var(--navy)">RM-2569-00318</div><span class="pill p-amber">รอตรวจสอบ</span></div>
+          <div class="summ">
+            <div class="srow"><span class="sl2">ผู้ขอ</span><span class="sv">สำนักปลัด อบจ.</span></div>
+            <div class="srow"><span class="sl2">การประชุม</span><span class="sv">ประชุมสภา ครั้งที่ 3</span></div>
+            <div class="srow"><span class="sl2">ห้อง</span><span class="sv">ห้องประชุมสภา อบจ.</span></div>
+            <div class="srow"><span class="sl2">วัน-เวลา</span><span class="sv">23 มิ.ย. · 09:00–12:00 (ครึ่งวัน)</span></div>
+            <div class="srow"><span class="sl2">ค่าบริการ</span><span class="sv" style="color:var(--crimson)">฿3,000</span></div>
+            <div class="srow"><span class="sl2">หนังสือขอใช้ห้อง</span><span class="sv" style="color:var(--green)"><i class="ti ti-circle-check-filled"></i> แนบแล้ว</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-calendar-check"></i> ตรวจความว่างของห้อง</div>
+          <div style="background:var(--green-bg);border-radius:11px;padding:11px 13px;display:flex;gap:9px;align-items:center;font-size:12px;color:#15803D"><i class="ti ti-circle-check-filled" style="font-size:18px"></i> ห้องประชุมสภา · ช่วง 09:00–12:00 <b>ว่าง</b> — ไม่ชนการจองอื่น</div>
+          <div class="ig" style="margin:12px 0 0"><div class="ilabel">อุปกรณ์ที่จัดเตรียม</div><div class="chips"><span class="pill p-sky"><i class="ti ti-device-tv"></i> โปรเจกเตอร์</span><span class="pill p-sky"><i class="ti ti-microphone"></i> ไมค์ 2</span></div></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-cash-banknote"></i> เงื่อนไขการชำระเงิน</div>
+          <div style="font-size:10.5px;color:var(--muted);margin-bottom:10px"><i class="ti ti-info-circle" style="vertical-align:-2px"></i> หน่วยงานภายใน อบจ. = ยกเว้นอัตโนมัติ · หน่วยงานอื่นเลือกเงื่อนไขด้านล่าง</div>
+          <div class="payopt on"><span class="rd"></span><div style="flex:1"><div class="ol">ชำระเต็มจำนวน</div><div class="os">ผู้ขอชำระตามอัตราระเบียบ</div></div></div>
+          <div class="payopt"><span class="rd"></span><div style="flex:1"><div class="ol">ยกเว้น 100%</div><div class="os">หน่วยงานภายใน อบจ. · ยืนยันสมบูรณ์ทันที</div></div></div>
+          <div style="background:var(--bg);border-radius:12px;padding:12px 13px;margin-top:11px">
+            <div style="font-size:11px;font-weight:600;color:var(--navy);margin-bottom:8px"><i class="ti ti-calculator" style="color:var(--crimson);vertical-align:-2px"></i> สรุปค่าใช้จ่ายของผู้ขอ (คำนวณอัตโนมัติ)</div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">ค่าบริการห้อง (ครึ่งวัน)</span><span style="color:var(--navy);font-weight:600">฿3,000</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line-2);margin-top:9px;padding-top:9px"><span style="font-size:12.5px;font-weight:700;color:var(--navy)">ยอดที่ผู้ขอต้องชำระ</span><span class="num" style="font-size:18px;font-weight:800;color:var(--crimson)">฿3,000</span></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:14px"><button class="btn btn-o" style="flex:1;color:var(--red);border-color:#F3C9C9"><i class="ti ti-x"></i> ปฏิเสธ</button><button class="btn btn-p" style="flex:2"><i class="ti ti-check"></i> อนุมัติการใช้ห้อง</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 REJECT REQUEST -->
+  <div class="wrap">
+    <span class="label">5 — ปฏิเสธคำขอ + เหตุผล<span class="badge">v2</span></span>
+    <span class="sublabel">กดปฏิเสธ → popup เลือกเหตุผล + ระบุเพิ่ม</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">ตรวจสอบการจอง</div></div>
+      <div class="body">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="num" style="font-size:14px;font-weight:800;color:var(--navy)">OB-2569-04821</div><span class="pill p-amber">รอตรวจสอบ</span></div>
+          <div class="sub" style="margin-top:8px">โรงเรียน อบจ. เชียงใหม่ · 18 มิ.ย. · รถสุขา 1 คัน</div>
+        </div>
+        <div class="card" style="opacity:.5">
+          <div class="ctitle"><i class="ti ti-file-text"></i> หนังสือราชการ</div>
+          <div class="uok"><i class="ti ti-file-type-pdf f"></i><span class="nm">หนังสือราชการ_โรงเรียน.pdf</span><i class="ti ti-circle-check-filled c"></i></div>
+        </div>
+      </div>
+      <div style="position:absolute;inset:0;background:rgba(15,17,22,.55);display:flex;align-items:flex-end">
+        <div style="background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 18px;width:100%">
+          <div style="width:42px;height:4px;border-radius:4px;background:var(--line-2);margin:0 auto 14px"></div>
+          <div class="ctitle" style="margin-bottom:13px"><i class="ti ti-ban" style="color:var(--red)"></i> เหตุผลการปฏิเสธ</div>
+          <div class="check on"><span class="box"><i class="ti ti-check"></i></span><span class="lb">เอกสารไม่ครบ / ไม่ถูกต้อง</span></div>
+          <div class="check"><span class="box"></span><span class="lb">รถไม่ว่างในวันที่ขอ</span></div>
+          <div class="check"><span class="box"></span><span class="lb">ข้อมูลคำขอไม่ชัดเจน</span></div>
+          <div class="check" style="margin-bottom:0"><span class="box"></span><span class="lb">ไม่ตรงเงื่อนไขการให้บริการ</span></div>
+          <div style="font-size:12px;color:var(--navy);font-weight:600;margin:13px 0 6px">อื่นๆ ระบุเพิ่มเติม</div>
+          <textarea class="input" rows="2" readonly style="resize:none">กรุณาแนบหนังสือราชการฉบับจริงที่มีลายเซ็นผู้บริหาร</textarea>
+          <div class="btn-row" style="margin-top:13px"><button class="btn btn-o" style="flex:1">ยกเลิก</button><button class="btn btn-p" style="flex:1;background:var(--red)"><i class="ti ti-x"></i> ยืนยันปฏิเสธ</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 MANAGE FLEET + ROOMS -->
+  <div class="wrap">
+    <span class="label">6 — จัดการ Fleet & ห้อง</span>
+    <span class="sublabel">เพิ่ม/แก้ไขรถ + ห้อง + สถานะ</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="title">จัดการทรัพยากร</div><div class="bell"><i class="ti ti-plus"></i></div></div>
+      <div class="body">
+        <div class="chips" style="margin:6px 0 2px"><div class="chip on"><i class="ti ti-truck-delivery"></i> รถสุขา</div><div class="chip"><i class="ti ti-building"></i> ห้องประชุม</div></div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="ctitle" style="margin-bottom:0"><i class="ti ti-truck"></i> รถสุขา 3 คัน</div><span class="pill p-green">1 ว่าง</span></div>
+          <div class="frow"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-truck-delivery"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">คัน 1 · กข-1111</div><div class="sub">4 ห้อง · 8 กม./ลิตร</div></div><span class="pill p-green">ว่าง</span></div>
+          <div class="frow"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-truck-delivery"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">คัน 2 · กข-2222</div><div class="sub">2 ห้อง · 9 กม./ลิตร</div></div><span class="pill p-amber">ถูกจอง</span></div>
+          <div class="frow"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-tool"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">คัน 3 · กข-3333</div><div class="sub">4 ห้อง · 8 กม./ลิตร</div></div><span class="pill p-red">ซ่อมบำรุง</span></div>
+        </div>
+        <button class="btn btn-o" style="margin-top:12px"><i class="ti ti-plus"></i> เพิ่มรถ / แก้ไขข้อมูล</button>
+        <div style="background:var(--sky);border-radius:12px;padding:11px 13px;margin-top:12px;font-size:11.5px;color:var(--navy);display:flex;gap:8px;align-items:center"><i class="ti ti-bulb" style="color:var(--crimson);font-size:17px"></i> เพิ่มรถ/ห้องได้เองโดยไม่ต้องแก้โค้ด — รองรับการขยาย Phase 2</div>
+      </div>
+      <div class="bnav"><div class="ni"><i class="ti ti-chart-bar"></i><span class="l">ภาพรวม</span></div><div class="ni"><i class="ti ti-clipboard-list"></i><span class="l">การจอง</span></div><div class="ni on"><i class="ti ti-truck"></i><span class="l">Fleet</span></div><div class="ni"><i class="ti ti-report"></i><span class="l">รายงาน</span></div></div>
+    </div>
+  </div>
+
+  <!-- 5 REPORT + LPA -->
+  <div class="wrap">
+    <span class="label">7 — รายงาน + LPA Dashboard<span class="badge">v2</span></span>
+    <span class="sublabel">สถิติ + คะแนนประเมิน + Export</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="title">รายงานประเมินการใช้บริการ</div><div class="bell"><i class="ti ti-download"></i></div></div>
+      <div class="body">
+        <div class="stat">
+          <div class="sc"><div class="n">4.8</div><div class="l">คะแนนเฉลี่ย (เต็ม 5)</div></div>
+          <div class="sc"><div class="n" style="color:var(--navy)">96%</div><div class="l">ความพึงพอใจ LPA</div></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-star"></i> คะแนนประเมินรายหมวด</div>
+          <div style="margin-bottom:11px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--navy);margin-bottom:5px"><span>ความตรงเวลา</span><b>4.9</b></div><div class="bar"><i style="width:98%"></i></div></div>
+          <div style="margin-bottom:11px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--navy);margin-bottom:5px"><span>สภาพรถ</span><b>4.6</b></div><div class="bar"><i style="width:92%"></i></div></div>
+          <div style="margin-bottom:11px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--navy);margin-bottom:5px"><span>ความสะอาด</span><b>4.8</b></div><div class="bar"><i style="width:96%"></i></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--navy);margin-bottom:5px"><span>พฤติกรรมเจ้าหน้าที่</span><b>5.0</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-clipboard-data"></i> ตัวชี้วัด LPA</div>
+          <div class="rrow"><span style="font-size:12.5px;color:var(--navy)">ความโปร่งใส</span><span class="pill p-green">มากที่สุด 94%</span></div>
+          <div class="rrow"><span style="font-size:12.5px;color:var(--navy)">ความรวดเร็ว</span><span class="pill p-green">มากที่สุด 91%</span></div>
+          <div class="rrow"><span style="font-size:12.5px;color:var(--navy)">ความชัดเจน</span><span class="pill p-green">มาก 89%</span></div>
+        </div>
+        <div class="btn-row" style="margin-top:14px"><button class="btn btn-o" style="flex:1"><i class="ti ti-file-spreadsheet"></i> Excel</button><button class="btn btn-p" style="flex:1"><i class="ti ti-file-type-pdf"></i> PDF</button></div>
+      </div>
+      <div class="bnav"><div class="ni"><i class="ti ti-chart-bar"></i><span class="l">ภาพรวม</span></div><div class="ni"><i class="ti ti-clipboard-list"></i><span class="l">การจอง</span></div><div class="ni"><i class="ti ti-truck"></i><span class="l">Fleet</span></div><div class="ni on"><i class="ti ti-report"></i><span class="l">รายงาน</span></div></div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
