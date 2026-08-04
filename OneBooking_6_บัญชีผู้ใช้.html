@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Booking — บัญชีผู้ใช้ (User Account)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.2.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .avatar{width:74px;height:74px;border-radius:50%;background:var(--crimson);color:#fff;font-family:'Sora',sans-serif;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 8px 22px rgba(193,21,88,.3)}
+  .mrow{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+  .mrow:last-child{border-bottom:none}
+  .mrow .mi{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;background:var(--sky);color:var(--navy)}
+  .tg{width:42px;height:24px;border-radius:999px;position:relative;flex:none;cursor:pointer}
+  .tg.on{background:var(--crimson)} .tg.off{background:var(--line-2)}
+  .tg i{position:absolute;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+  .tg.on i{right:2px} .tg.off i{left:2px}
+</style>
+</head>
+<body>
+
+<h1 class="showcase-title">บัญชีผู้ใช้ (User Account)</h1>
+<p class="showcase-sub">One Booking · ฝั่งผู้ใช้บริการ · อบจ. เชียงใหม่</p>
+<div class="tabbar">
+  <a class="tab" href="OneBooking_1_รถสุขา.html"><i class="ti ti-truck-delivery"></i> รถสุขา</a>
+  <a class="tab" href="OneBooking_2_ห้องประชุม.html"><i class="ti ti-building"></i> ห้องประชุม</a>
+  <a class="tab" href="OneBooking_5_พัสดุ.html"><i class="ti ti-tent"></i> ยืมพัสดุ</a>
+  <a class="tab on" href="OneBooking_6_บัญชีผู้ใช้.html"><i class="ti ti-user-circle"></i> บัญชีผู้ใช้</a>
+  <a class="tab" href="OneBooking_3_Admin.html"><i class="ti ti-layout-dashboard"></i> Admin</a>
+  <a class="tab" href="OneBooking_4_Flowcharts.html"><i class="ti ti-sitemap"></i> Flowcharts</a>
+</div>
+<div class="flowbar">
+  <span class="fb">โปรไฟล์</span><span class="fb">แก้ไขข้อมูล</span><span class="fb">ประวัติการชำระ + ใบเสร็จ</span>
+  <span class="fb">การแจ้งเตือน</span><span class="fb">ตั้งค่าแจ้งเตือน</span><span class="fb new">PDPA · ออก/ลบบัญชี</span>
+</div>
+
+<div class="grid">
+
+  <!-- 1 PROFILE -->
+  <div class="wrap">
+    <span class="label">1 — บัญชีของฉัน</span>
+    <span class="sublabel">โปรไฟล์ + เมนู</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="logo">บัญชี<b>ผู้ใช้</b></div><span class="bell"><i class="ti ti-bell"></i><span class="dot-badge">2</span></span></div>
+      <div class="body">
+        <div class="card" style="margin-top:6px">
+          <div class="avatar">สญ</div>
+          <div style="text-align:center;font-size:16px;font-weight:700;color:var(--navy);margin-top:10px">นางสาวสมหญิง ใจงาม</div>
+          <div style="text-align:center;font-size:12px;color:var(--muted)" class="num">089-123-4567</div>
+          <div style="text-align:center;margin-top:8px"><span class="pill p-sky"><i class="ti ti-building-community"></i> หน่วยงานภายใน อบจ.</span></div>
+        </div>
+        <div class="card">
+          <div class="mrow"><div class="mi"><i class="ti ti-user-edit"></i></div><div style="flex:1"><div class="h">แก้ไขข้อมูลส่วนตัว</div><div class="sub">ชื่อ · เบอร์ · อีเมล · หน่วยงาน</div></div><i class="ti ti-chevron-right" style="color:var(--muted)"></i></div>
+          <div class="mrow"><div class="mi"><i class="ti ti-calendar-check"></i></div><div style="flex:1"><div class="h">การจองของฉัน</div><div class="sub">ทุกประเภท · สถานะ</div></div><i class="ti ti-chevron-right" style="color:var(--muted)"></i></div>
+          <div class="mrow"><div class="mi"><i class="ti ti-receipt"></i></div><div style="flex:1"><div class="h">ประวัติการชำระเงิน + ใบเสร็จ</div></div><i class="ti ti-chevron-right" style="color:var(--muted)"></i></div>
+          <div class="mrow"><div class="mi"><i class="ti ti-bell-cog"></i></div><div style="flex:1"><div class="h">ตั้งค่าการแจ้งเตือน</div></div><i class="ti ti-chevron-right" style="color:var(--muted)"></i></div>
+          <div class="mrow"><div class="mi"><i class="ti ti-shield-lock"></i></div><div style="flex:1"><div class="h">ความเป็นส่วนตัว (PDPA)</div></div><i class="ti ti-chevron-right" style="color:var(--muted)"></i></div>
+        </div>
+        <button class="btn btn-o" style="margin-top:12px;color:var(--red);border-color:#F3C9C9"><i class="ti ti-logout"></i> ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 EDIT PROFILE -->
+  <div class="wrap">
+    <span class="label">2 — แก้ไขข้อมูลส่วนตัว</span>
+    <span class="sublabel">เปลี่ยนเบอร์ต้องยืนยัน OTP</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">แก้ไขข้อมูลส่วนตัว</div></div>
+      <div class="body">
+        <div class="card" style="margin-top:6px">
+          <div class="ctitle"><i class="ti ti-user"></i> ข้อมูลผู้ติดต่อ</div>
+          <div class="ig"><div class="ilabel">ชื่อ–นามสกุล</div><div class="input on">นางสาวสมหญิง ใจงาม</div></div>
+          <div class="ig"><div class="ilabel">เบอร์โทร (ใช้เข้าระบบ)</div><div class="input" style="display:flex;justify-content:space-between;align-items:center"><span class="num">089-123-4567</span><span style="font-size:11px;color:var(--crimson);font-weight:600">เปลี่ยน · ยืนยัน OTP</span></div></div>
+          <div class="ig" style="margin-bottom:0"><div class="ilabel">อีเมล (รับใบเสร็จ/แจ้งเตือน)</div><div class="input">somying@email.com</div></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-building-community"></i> หน่วยงาน / ประเภทผู้ใช้</div>
+          <div class="orgs">
+            <div class="org on"><i class="ti ti-building-community"></i><div class="n">หน่วยงานภายใน อบจ.</div></div>
+            <div class="org"><i class="ti ti-building-bank"></i><div class="n">หน่วยงานราชการ</div></div>
+            <div class="org"><i class="ti ti-briefcase"></i><div class="n">เอกชน</div></div>
+            <div class="org"><i class="ti ti-user"></i><div class="n">บุคคลธรรมดา</div></div>
+          </div>
+          <div class="ig" style="margin-top:13px;margin-bottom:0"><div class="ilabel">ชื่อหน่วยงาน/สังกัด</div><div class="input">กองช่าง อบจ.เชียงใหม่</div></div>
+          <div style="font-size:10.5px;color:var(--amber);background:var(--amber-bg);border-radius:9px;padding:8px 11px;margin-top:10px"><i class="ti ti-info-circle" style="vertical-align:-2px"></i> การเปลี่ยนประเภทหน่วยงาน (ที่มีผลต่อการยกเว้นค่าบริการ) ต้องให้เจ้าหน้าที่ตรวจสอบ/ยืนยัน</div>
+        </div>
+        <button class="btn btn-p" style="margin-top:14px"><i class="ti ti-device-floppy"></i> บันทึกข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 PAYMENT HISTORY + RECEIPTS -->
+  <div class="wrap">
+    <span class="label">3 — ประวัติการชำระเงิน + ใบเสร็จ</span>
+    <span class="sublabel">ดาวน์โหลดใบเสร็จได้</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">ประวัติการชำระเงิน</div></div>
+      <div class="body">
+        <div class="stat" style="margin-top:8px">
+          <div class="sc"><div class="n">฿1,795</div><div class="l">ชำระแล้วปีนี้</div></div>
+          <div class="sc"><div class="n" style="color:var(--green)">3</div><div class="l">ใบเสร็จพร้อมดาวน์โหลด</div></div>
+        </div>
+        <div class="bcard" style="border-left-color:var(--green)">
+          <div class="bh"><div><div class="bid">OB-2569-04821</div><div class="bnm">รถสุขาเคลื่อนที่ · 1 วัน</div><div class="bdt"><i class="ti ti-calendar"></i> 18 มิ.ย. 2569 · <i class="ti ti-cash"></i> ฿1,415</div></div><span class="pill p-green">ชำระแล้ว</span></div>
+          <div class="bact"><button class="ab ab-v"><i class="ti ti-file-download"></i> ใบเสร็จ</button><button class="ab ab-y"><i class="ti ti-eye"></i> สลิป</button></div>
+        </div>
+        <div class="bcard" style="border-left-color:var(--green)">
+          <div class="bh"><div><div class="bid">PS-2569-0120</div><div class="bnm">ยืมพัสดุ · เต็นท์ + เก้าอี้</div><div class="bdt"><i class="ti ti-calendar"></i> 12 มิ.ย. 2569 · <i class="ti ti-cash"></i> ฿250</div></div><span class="pill p-green">ชำระแล้ว</span></div>
+          <div class="bact"><button class="ab ab-v"><i class="ti ti-file-download"></i> ใบเสร็จ</button><button class="ab ab-y"><i class="ti ti-eye"></i> สลิป</button></div>
+        </div>
+        <div class="bcard">
+          <div class="bh"><div><div class="bid">MR-2569-00318</div><div class="bnm">ห้องประชุมสภา · ครึ่งวัน</div><div class="bdt"><i class="ti ti-calendar"></i> 5 มิ.ย. 2569 · <i class="ti ti-discount-check"></i> ยกเว้น 100%</div></div><span class="pill p-sky">ยกเว้น</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 NOTIFICATIONS -->
+  <div class="wrap">
+    <span class="label">4 — การแจ้งเตือน</span>
+    <span class="sublabel">รายการแจ้งเตือนทั้งหมด</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">การแจ้งเตือน</div><span style="font-size:11px;color:var(--crimson);font-weight:600">อ่านทั้งหมด</span></div>
+      <div class="body">
+        <div class="card" style="margin-top:6px;background:var(--crimson-soft);border-color:#F6C9D8">
+          <div class="row"><div class="ico ico-c" style="width:36px;height:36px;font-size:17px"><i class="ti ti-cash"></i></div><div style="flex:1"><div class="h">แจ้งชำระเงิน · PS-2569-0142</div><div class="sub">คำขอยืมพัสดุได้รับอนุมัติ · ยอด ฿380</div><div class="sub" style="color:var(--crimson)">2 นาทีที่แล้ว</div></div></div>
+        </div>
+        <div class="card">
+          <div class="row"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-circle-check"></i></div><div style="flex:1"><div class="h">อนุมัติคำขอแล้ว · OB-2569-04821</div><div class="sub">รถสุขา 18 มิ.ย. · มอบหมายรถ คัน 1</div><div class="sub">3 ชม.ที่แล้ว</div></div></div>
+        </div>
+        <div class="card">
+          <div class="row"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-truck-delivery"></i></div><div style="flex:1"><div class="h">นัดให้บริการพรุ่งนี้</div><div class="sub">รถสุขา · 08:00 น. · ปักหมุดสถานที่แล้ว</div><div class="sub">เมื่อวานนี้</div></div></div>
+        </div>
+        <div class="card">
+          <div class="row"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-star"></i></div><div style="flex:1"><div class="h">ขอเชิญประเมินความพึงพอใจ</div><div class="sub">ห้องประชุมสภา · 5 มิ.ย.</div><div class="sub">3 วันที่แล้ว</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 NOTIFICATION SETTINGS -->
+  <div class="wrap">
+    <span class="label">5 — ตั้งค่าการแจ้งเตือน</span>
+    <span class="sublabel">เลือกช่องทาง + ประเภท</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">ตั้งค่าการแจ้งเตือน</div></div>
+      <div class="body">
+        <div class="card" style="margin-top:6px">
+          <div class="ctitle"><i class="ti ti-broadcast"></i> ช่องทางรับการแจ้งเตือน</div>
+          <div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="ico ico-sky" style="width:34px;height:34px;font-size:16px"><i class="ti ti-message"></i></div><div style="flex:1"><div class="h">SMS</div><div class="sub">089-123-4567</div></div><div class="tg on"><i></i></div></div>
+          <div class="row" style="padding:10px 0"><div class="ico ico-sky" style="width:34px;height:34px;font-size:16px"><i class="ti ti-mail"></i></div><div style="flex:1"><div class="h">อีเมล</div><div class="sub">somying@email.com</div></div><div class="tg off"><i></i></div></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-bell"></i> ประเภทการแจ้งเตือน</div>
+          <div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><div class="h">สถานะคำขอ (อนุมัติ/ปฏิเสธ)</div></div><div class="tg on"><i></i></div></div>
+          <div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><div class="h">แจ้งชำระเงิน</div></div><div class="tg on"><i></i></div></div>
+          <div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><div class="h">นัดหมายให้บริการ</div></div><div class="tg on"><i></i></div></div>
+          <div class="row" style="padding:9px 0"><div style="flex:1"><div class="h">เชิญประเมินความพึงพอใจ</div></div><div class="tg off"><i></i></div></div>
+        </div>
+        <button class="btn btn-p" style="margin-top:14px"><i class="ti ti-device-floppy"></i> บันทึกการตั้งค่า</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 PDPA / DELETE -->
+  <div class="wrap">
+    <span class="label">6 — ความเป็นส่วนตัว (PDPA)</span>
+    <span class="sublabel">ความยินยอม · ข้อมูล · ลบบัญชี</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">ความเป็นส่วนตัว</div></div>
+      <div class="body">
+        <div class="card" style="margin-top:6px">
+          <div class="ctitle"><i class="ti ti-shield-check"></i> ความยินยอม (Consent)</div>
+          <div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><div class="h">ยินยอมให้จัดเก็บข้อมูลเพื่อการจอง</div><div class="sub">จำเป็นต่อการใช้บริการ</div></div><div class="tg on"><i></i></div></div>
+          <div class="row" style="padding:9px 0"><div style="flex:1"><div class="h">รับข่าวสาร/ประชาสัมพันธ์</div><div class="sub">ไม่บังคับ</div></div><div class="tg off"><i></i></div></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-database-cog"></i> ข้อมูลของฉัน</div>
+          <div class="mrow"><div class="mi"><i class="ti ti-download"></i></div><div style="flex:1"><div class="h">ขอสำเนาข้อมูลของฉัน</div><div class="sub">ดาวน์โหลดข้อมูลทั้งหมด (PDF)</div></div><i class="ti ti-chevron-right" style="color:var(--muted)"></i></div>
+          <div class="mrow"><div class="mi"><i class="ti ti-file-text"></i></div><div style="flex:1"><div class="h">นโยบายคุ้มครองข้อมูลส่วนบุคคล</div></div><i class="ti ti-chevron-right" style="color:var(--muted)"></i></div>
+        </div>
+        <div class="card" style="border-color:#F3C9C9">
+          <div class="ctitle" style="color:var(--red)"><i class="ti ti-alert-triangle" style="color:var(--red)"></i> เขตอันตราย</div>
+          <button class="btn btn-o" style="color:var(--red);border-color:#F3C9C9"><i class="ti ti-trash"></i> ขอลบบัญชีและข้อมูล</button>
+          <div style="font-size:10.5px;color:var(--muted);margin-top:8px;text-align:center">การลบบัญชีต้องไม่มีการจองที่ค้างอยู่ · เป็นไปตามระยะเก็บข้อมูลตามกฎหมาย</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

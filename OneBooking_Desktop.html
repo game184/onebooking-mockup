@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Booking — ตัวอย่างหน้าเว็บ Desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.2.0/dist/tabler-icons.min.css">
+<style>
+  :root{--crimson:#C11558;--crimson-soft:#FCE7EE;--navy:#1B2A5C;--navy-2:#2C3E72;--pink:#F3B8C5;--sky:#EAF1FB;--sky-2:#DCEBF7;--bg:#F6F8FC;--card:#fff;--text:#1B2A5C;--muted:#8A93A8;--line:#EDF0F6;--line-2:#E2E8F2;--green:#16A34A;--green-bg:#E9F8EF;--amber:#D97706;--amber-bg:#FEF3E2;--red:#DC2626;--red-bg:#FCECEC}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Kanit',sans-serif;background:#EEF2F8;color:var(--text);padding:38px 20px 70px}
+  .num{font-family:'Sora',sans-serif}
+  .h1{text-align:center;font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:var(--navy)}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-top:6px;margin-bottom:30px}
+  .lbl{max-width:1200px;margin:34px auto 12px;font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:9px}
+  .lbl .n{width:24px;height:24px;border-radius:7px;background:var(--crimson);color:#fff;font-family:'Sora';font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .lbl .t{font-size:11px;font-weight:500;color:var(--muted)}
+  /* browser window */
+  .win{max-width:1200px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 22px 60px rgba(27,42,92,.16);border:1px solid var(--line-2);background:#fff}
+  .winbar{height:40px;background:#F1F4F9;border-bottom:1px solid var(--line-2);display:flex;align-items:center;padding:0 15px;gap:8px}
+  .winbar .dot{width:11px;height:11px;border-radius:50%}
+  .winbar .url{flex:1;margin-left:12px;background:#fff;border:1px solid var(--line-2);border-radius:8px;height:24px;display:flex;align-items:center;padding:0 12px;font-size:11px;color:var(--muted);gap:6px;max-width:420px}
+  /* top nav (user) */
+  .tnav{display:flex;align-items:center;gap:26px;padding:16px 34px;border-bottom:1px solid var(--line);background:#fff}
+  .logo{font-family:'Sora';font-size:19px;font-weight:800;color:var(--navy);letter-spacing:.3px}.logo b{color:var(--crimson)}
+  .logo span{display:block;font-family:'Kanit';font-size:10px;font-weight:400;color:var(--muted);letter-spacing:0}
+  .tnav a{font-size:14px;font-weight:500;color:var(--navy);text-decoration:none}
+  .tnav a.on{color:var(--crimson);font-weight:600}
+  .btn{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:11px;padding:10px 20px;font-family:'Kanit';font-size:14px;font-weight:600;cursor:pointer}
+  .btn-p{background:var(--crimson);color:#fff}.btn-o{background:#fff;color:var(--navy);border:1.5px solid var(--line-2)}
+  .btn-sm{padding:7px 14px;font-size:12.5px;border-radius:9px}
+  /* hero */
+  .hero{padding:52px 34px;background:linear-gradient(180deg,var(--sky) 0%,#fff 100%);text-align:center}
+  .hero h2{font-size:34px;font-weight:700;color:var(--navy);line-height:1.3}
+  .hero h2 b{color:var(--crimson)}
+  .hero p{font-size:15px;color:var(--muted);margin-top:12px}
+  .hero .cta{margin-top:22px;display:flex;gap:12px;justify-content:center}
+  /* service cards */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:40px 34px 48px}
+  .sc{border:1px solid var(--line-2);border-radius:18px;padding:26px;transition:.15s;background:#fff}
+  .sc:hover{box-shadow:0 12px 30px rgba(27,42,92,.1);transform:translateY(-3px)}
+  .sc .ic{width:56px;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--crimson-soft);color:var(--crimson);margin-bottom:16px}
+  .sc h3{font-size:19px;font-weight:600;color:var(--navy)}
+  .sc p{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 18px;min-height:44px}
+  .sc .price{font-family:'Sora';font-size:12px;color:var(--navy);margin-bottom:14px}
+  .stripe{background:var(--navy);color:#fff;display:flex;justify-content:center;gap:34px;padding:16px;font-size:13px;flex-wrap:wrap}
+  .stripe span{display:flex;align-items:center;gap:7px}.stripe i{color:var(--pink)}
+  /* admin layout */
+  .adm{display:flex;min-height:600px}
+  .side{width:230px;background:var(--navy);color:#fff;padding:22px 16px;flex:none}
+  .side .lg{font-family:'Sora';font-size:17px;font-weight:800;color:#fff;padding:0 10px 20px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:14px}
+  .side .lg b{color:var(--pink)}
+  .sitem{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:11px;font-size:13.5px;color:#C3CBE4;cursor:pointer;margin-bottom:3px}
+  .sitem i{font-size:19px}
+  .sitem.on{background:rgba(255,255,255,.13);color:#fff;font-weight:600}
+  .sitem.on i{color:var(--pink)}
+  .amain{flex:1;background:var(--bg);display:flex;flex-direction:column}
+  .atop{display:flex;align-items:center;gap:16px;padding:18px 28px;background:#fff;border-bottom:1px solid var(--line)}
+  .atop .ti{font-size:19px;font-weight:700;color:var(--navy)}.atop .tm{font-size:12px;color:var(--muted)}
+  .search{margin-left:auto;background:var(--bg);border:1px solid var(--line-2);border-radius:10px;height:38px;display:flex;align-items:center;padding:0 14px;gap:8px;font-size:13px;color:var(--muted);width:230px}
+  .icbtn{width:38px;height:38px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:19px;position:relative}
+  .badge{background:var(--navy);color:#fff;font-size:11px;font-weight:600;padding:5px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+  .av{width:38px;height:38px;border-radius:50%;background:var(--crimson);color:#fff;font-family:'Sora';font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .abody{padding:24px 28px;overflow:auto}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+  .stc{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 20px}
+  .stc .l{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .stc .l i{font-size:17px}
+  .stc .v{font-family:'Sora';font-size:28px;font-weight:800;color:var(--navy);margin-top:8px}
+  .cols{display:grid;grid-template-columns:1.7fr 1fr;gap:20px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .ph .pt{font-size:15px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}.ph .pt i{color:var(--crimson);font-size:19px}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:11.5px;font-weight:600;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line-2)}
+  td{font-size:13px;color:var(--navy);padding:12px 10px;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:600}
+  .t-new{background:var(--crimson-soft);color:var(--crimson)}.t-am{background:var(--amber-bg);color:var(--amber)}.t-gr{background:var(--green-bg);color:var(--green)}.t-sk{background:var(--sky);color:var(--navy)}
+  .mini{width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:1px solid var(--line-2);color:var(--navy);cursor:pointer;background:#fff}
+  .mini.y{background:var(--green-bg);color:var(--green);border-color:#BBE9CB}.mini.n{background:var(--red-bg);color:var(--red);border-color:#F3C9C9}
+  .rlist .ri{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.rlist .ri:last-child{border-bottom:none}
+  .rlist .ri .d{width:9px;height:9px;border-radius:50%}
+  .rlist .ri .nm{flex:1;font-size:13px;font-weight:500}.rlist .ri .ss{font-size:11px;color:var(--muted)}
+  .kv{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .kv:last-child{border-bottom:none}.kv .k{color:var(--muted)}.kv .v{font-weight:600}
+  .payopt{display:flex;align-items:center;gap:11px;border:1.5px solid var(--line-2);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+  .payopt.on{border-color:var(--crimson);background:var(--crimson-soft)}
+  .payopt .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--line-2);flex:none}.payopt.on .rd{border:6px solid var(--crimson)}
+  .payopt .ol{font-size:13px;font-weight:600;color:var(--navy)}.payopt .os{font-size:11px;color:var(--muted)}
+  .calc{background:var(--bg);border-radius:12px;padding:14px}
+  .calc .cr{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px}.calc .cr .m{color:var(--muted)}
+  .calc .tot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line-2);margin-top:10px;padding-top:10px}
+  .calc .tot .num{font-size:20px;font-weight:800;color:var(--crimson)}
+  @media(max-width:900px){.svc,.stats{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.adm{flex-direction:column}.side{width:100%}}
+</style>
+</head>
+<body>
+<div class="h1">One Booking — ตัวอย่างหน้าเว็บ (Desktop)</div>
+<div class="sub">อบจ.เชียงใหม่ · โทน/ฟอนต์เดียวกับ mockup มือถือ · ตัวอย่าง 3 หน้า</div>
+
+<!-- ============ PAGE 1: USER LANDING ============ -->
+<div class="lbl"><span class="n">1</span> หน้าแรก / เลือกบริการ (ผู้ใช้) <span class="t">— Landing + Service Hub</span></div>
+<div class="win">
+  <div class="winbar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><span class="url"><i class="ti ti-lock" style="font-size:12px"></i> onebooking.chiangmaipao.go.th</span></div>
+  <div class="tnav">
+    <div class="logo">One<b>Booking</b><span>อบจ.เชียงใหม่</span></div>
+    <a href="#" class="on">หน้าแรก</a><a href="#">จองบริการ</a><a href="#">การจองของฉัน</a><a href="#">ติดต่อ</a>
+    <div style="margin-left:auto"><button class="btn btn-p"><i class="ti ti-login-2"></i> เข้าสู่ระบบ</button></div>
+  </div>
+  <div class="hero">
+    <h2>จองบริการของ อบจ.เชียงใหม่<br><b>ออนไลน์ ได้ทุกที่ทุกเวลา</b></h2>
+    <p>รถสุขาเคลื่อนที่ · ห้องประชุม · ยืมพัสดุ — สะดวก รวดเร็ว โปร่งใส ตรวจสอบสถานะได้</p>
+    <div class="cta"><button class="btn btn-p"><i class="ti ti-calendar-plus"></i> เริ่มจองบริการ</button><button class="btn btn-o"><i class="ti ti-help-circle"></i> วิธีใช้งาน</button></div>
+  </div>
+  <div class="svc">
+    <div class="sc">
+      <div class="ic"><i class="ti ti-truck-delivery"></i></div>
+      <h3>รถสุขาเคลื่อนที่</h3>
+      <p>ให้บริการสุขาเคลื่อนที่สำหรับงานกิจกรรม พร้อมเจ้าหน้าที่และคำนวณค่าน้ำมันอัตโนมัติ</p>
+      <div class="price">เริ่มต้น ฿1,000 / วัน</div>
+      <button class="btn btn-p btn-sm">จองรถสุขา <i class="ti ti-arrow-right"></i></button>
+    </div>
+    <div class="sc">
+      <div class="ic"><i class="ti ti-building"></i></div>
+      <h3>ห้องประชุม</h3>
+      <p>8 ห้อง หลากขนาด รองรับการคิดค่าบริการแบบเหมาและรายชั่วโมง ตามข้อบัญญัติ</p>
+      <div class="price">฿400 / ชม. – ฿6,000 / วัน</div>
+      <button class="btn btn-p btn-sm">จองห้องประชุม <i class="ti ti-arrow-right"></i></button>
+    </div>
+    <div class="sc">
+      <div class="ic"><i class="ti ti-tent"></i></div>
+      <h3>ยืมพัสดุ / ครุภัณฑ์</h3>
+      <p>โต๊ะ เต็นท์ เก้าอี้ เลือกรายการและจำนวน ระบบคิดค่าบริการและเช็กสต็อกอัตโนมัติ</p>
+      <div class="price">โต๊ะ ฿10 · เต็นท์ ฿50–150 · เก้าอี้ ฿2</div>
+      <button class="btn btn-p btn-sm">ยืมพัสดุ <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+  <div class="stripe"><span><i class="ti ti-calendar-clock"></i> จองล่วงหน้าอย่างน้อย 7 วัน</span><span><i class="ti ti-device-mobile-message"></i> เข้าระบบด้วยเบอร์ + OTP</span><span><i class="ti ti-discount-check"></i> หน่วยงานภายใน อบจ. ยกเว้นค่าบริการ</span></div>
+</div>
+
+<!-- ============ PAGE 2: ADMIN DASHBOARD ============ -->
+<div class="lbl"><span class="n">2</span> Admin Dashboard · ภาพรวม <span class="t">— Sidebar + สถิติ + ตารางคำขอ</span></div>
+<div class="win">
+  <div class="winbar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><span class="url"><i class="ti ti-lock" style="font-size:12px"></i> onebooking.chiangmaipao.go.th/admin</span></div>
+  <div class="adm">
+    <div class="side">
+      <div class="lg">Admin<b>Panel</b></div>
+      <div class="sitem on"><i class="ti ti-layout-dashboard"></i> ภาพรวม</div>
+      <div class="sitem"><i class="ti ti-clipboard-list"></i> คำขอทั้งหมด</div>
+      <div class="sitem"><i class="ti ti-truck-delivery"></i> รถสุขา</div>
+      <div class="sitem"><i class="ti ti-building"></i> ห้องประชุม</div>
+      <div class="sitem"><i class="ti ti-tent"></i> ยืมพัสดุ</div>
+      <div class="sitem"><i class="ti ti-packages"></i> จัดการทรัพยากร</div>
+      <div class="sitem"><i class="ti ti-report-analytics"></i> รายงาน + LPA</div>
+    </div>
+    <div class="amain">
+      <div class="atop">
+        <div><div class="ti">ภาพรวมทั้งหมด</div><div class="tm">ทุกประเภทการจอง · มิถุนายน 2569</div></div>
+        <div class="search"><i class="ti ti-search"></i> ค้นหาคำขอ...</div>
+        <div class="icbtn"><i class="ti ti-bell"></i></div>
+        <span class="badge"><i class="ti ti-shield-check"></i> Super Admin</span>
+        <div class="av">อบ</div>
+      </div>
+      <div class="abody">
+        <div class="stats">
+          <div class="stc"><div class="l"><i class="ti ti-calendar"></i> การจองทั้งหมด</div><div class="v">47</div></div>
+          <div class="stc"><div class="l"><i class="ti ti-clock-hour-4" style="color:var(--amber)"></i> รอดำเนินการ</div><div class="v" style="color:var(--amber)">8</div></div>
+          <div class="stc"><div class="l"><i class="ti ti-circle-check" style="color:var(--green)"></i> อนุมัติแล้ว</div><div class="v" style="color:var(--green)">35</div></div>
+          <div class="stc"><div class="l"><i class="ti ti-cash"></i> รายได้เดือนนี้</div><div class="v" style="font-size:23px">฿141,000</div></div>
+        </div>
+        <div class="cols">
+          <div class="panel">
+            <div class="ph"><div class="pt"><i class="ti ti-clock-hour-4"></i> คำขอรอการอนุมัติ</div><span class="tag t-am">8 รายการ</span></div>
+            <table>
+              <tr><th>เลขที่คำขอ</th><th>ผู้ขอ</th><th>ประเภท</th><th>วันที่</th><th>สถานะ</th><th style="text-align:right">จัดการ</th></tr>
+              <tr><td class="num">OB-2569-04821</td><td>โรงเรียน อบจ.</td><td><span class="tag t-sk"><i class="ti ti-truck-delivery"></i> รถสุขา</span></td><td>18 มิ.ย.</td><td><span class="tag t-new">ใหม่</span></td><td style="text-align:right"><span class="mini y"><i class="ti ti-check"></i></span> <span class="mini n"><i class="ti ti-x"></i></span></td></tr>
+              <tr><td class="num">RM-2569-00318</td><td>สำนักปลัด</td><td><span class="tag t-sk"><i class="ti ti-building"></i> ห้องประชุม</span></td><td>23 มิ.ย.</td><td><span class="tag t-new">ใหม่</span></td><td style="text-align:right"><span class="mini y"><i class="ti ti-check"></i></span> <span class="mini n"><i class="ti ti-x"></i></span></td></tr>
+              <tr><td class="num">PS-2569-0142</td><td>ชุมชนบ้านริมปิง</td><td><span class="tag t-sk"><i class="ti ti-tent"></i> ยืมพัสดุ</span></td><td>23 มิ.ย.</td><td><span class="tag t-new">ใหม่</span></td><td style="text-align:right"><span class="mini y"><i class="ti ti-check"></i></span> <span class="mini n"><i class="ti ti-x"></i></span></td></tr>
+              <tr><td class="num">OB-2569-04820</td><td>เทศบาลสันทราย</td><td><span class="tag t-sk"><i class="ti ti-truck-delivery"></i> รถสุขา</span></td><td>25 มิ.ย.</td><td><span class="tag t-am">รอเอกสาร</span></td><td style="text-align:right"><span class="mini"><i class="ti ti-eye"></i></span></td></tr>
+            </table>
+          </div>
+          <div class="panel">
+            <div class="ph"><div class="pt"><i class="ti ti-status-change"></i> สถานะทรัพยากรวันนี้</div></div>
+            <div class="rlist">
+              <div class="ri"><span class="d" style="background:var(--green)"></span><div><div class="nm">รถสุขา คัน 1</div><div class="ss">ว่าง — พร้อมใช้งาน</div></div></div>
+              <div class="ri"><span class="d" style="background:var(--crimson)"></span><div><div class="nm">รถสุขา คัน 2</div><div class="ss">ถูกจอง — งาน 700 ปี</div></div></div>
+              <div class="ri"><span class="d" style="background:var(--green)"></span><div><div class="nm">ห้องประชุมสภา</div><div class="ss">ว่าง — ช่วงบ่าย</div></div></div>
+              <div class="ri"><span class="d" style="background:var(--amber)"></span><div><div class="nm">เต็นท์ 4×6 ม.</div><div class="ss">คงเหลือ 12 หลัง</div></div></div>
+              <div class="ri"><span class="d" style="background:var(--green)"></span><div><div class="nm">เก้าอี้พลาสติก</div><div class="ss">คงเหลือ 500 ตัว</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 3: ADMIN APPROVE ============ -->
+<div class="lbl"><span class="n">3</span> Admin · ตรวจสอบ / อนุมัติคำขอ (ยืมพัสดุ) <span class="t">— รายละเอียด + คำนวณ + อนุมัติ</span></div>
+<div class="win">
+  <div class="winbar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><span class="url"><i class="ti ti-lock" style="font-size:12px"></i> onebooking.chiangmaipao.go.th/admin/approve/PS-2569-0142</span></div>
+  <div class="adm">
+    <div class="side">
+      <div class="lg">Admin<b>Panel</b></div>
+      <div class="sitem"><i class="ti ti-layout-dashboard"></i> ภาพรวม</div>
+      <div class="sitem"><i class="ti ti-clipboard-list"></i> คำขอทั้งหมด</div>
+      <div class="sitem"><i class="ti ti-truck-delivery"></i> รถสุขา</div>
+      <div class="sitem"><i class="ti ti-building"></i> ห้องประชุม</div>
+      <div class="sitem on"><i class="ti ti-tent"></i> ยืมพัสดุ</div>
+      <div class="sitem"><i class="ti ti-packages"></i> จัดการทรัพยากร</div>
+      <div class="sitem"><i class="ti ti-report-analytics"></i> รายงาน + LPA</div>
+    </div>
+    <div class="amain">
+      <div class="atop">
+        <div><div class="ti">ตรวจสอบคำขอยืมพัสดุ</div><div class="tm num">PS-2569-0142</div></div>
+        <span class="badge" style="margin-left:auto;background:var(--amber-bg);color:var(--amber)"><i class="ti ti-clock-hour-4"></i> รอตรวจสอบ</span>
+        <div class="av">อบ</div>
+      </div>
+      <div class="abody">
+        <div class="cols">
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div class="panel">
+              <div class="ph"><div class="pt"><i class="ti ti-file-description"></i> รายละเอียดคำขอ</div></div>
+              <div class="kv"><span class="k">ผู้จอง</span><span class="v">นางสาวสมหญิง ใจงาม</span></div>
+              <div class="kv"><span class="k">หน่วยงาน</span><span class="v">ชุมชนบ้านริมปิง</span></div>
+              <div class="kv"><span class="k">วันใช้งาน</span><span class="v">23–24 มิ.ย. 2569</span></div>
+              <div class="kv"><span class="k">การรับพัสดุ</span><span class="v">รับเอง ที่ อบจ.</span></div>
+              <div class="kv"><span class="k">หนังสือราชการ</span><span class="v" style="color:var(--green)"><i class="ti ti-circle-check-filled"></i> แนบแล้ว</span></div>
+            </div>
+            <div class="panel">
+              <div class="ph"><div class="pt"><i class="ti ti-checklist"></i> รายการที่ขอยืม + เช็กสต็อก</div></div>
+              <table>
+                <tr><th>รายการ</th><th>อัตรา</th><th>จำนวน</th><th>คงเหลือ</th><th style="text-align:right">รวม</th></tr>
+                <tr><td>โต๊ะโฟร์เมก้า</td><td class="num">฿10</td><td class="num">10</td><td><span class="tag t-gr">120</span></td><td style="text-align:right" class="num">฿100</td></tr>
+                <tr><td>เต็นท์ 4×6 ม.</td><td class="num">฿100</td><td class="num">2</td><td><span class="tag t-gr">12</span></td><td style="text-align:right" class="num">฿200</td></tr>
+                <tr><td>เก้าอี้พลาสติก</td><td class="num">฿2</td><td class="num">40</td><td><span class="tag t-gr">500</span></td><td style="text-align:right" class="num">฿80</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="panel" style="align-self:start">
+            <div class="ph"><div class="pt"><i class="ti ti-cash-banknote"></i> เงื่อนไข + คำนวณ</div></div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:11px"><i class="ti ti-info-circle"></i> หน่วยงานภายใน อบจ. = ยกเว้นอัตโนมัติ</div>
+            <div class="payopt on"><span class="rd"></span><div><div class="ol">ชำระเต็มจำนวน</div><div class="os">อัตรา × จำนวน</div></div></div>
+            <div class="payopt"><span class="rd"></span><div><div class="ol">ยกเว้น 100%</div><div class="os">หน่วยงานภายใน · ยืนยันทันที</div></div></div>
+            <div class="calc" style="margin-top:6px">
+              <div class="cr"><span class="m">โต๊ะ × 10</span><span>฿100</span></div>
+              <div class="cr"><span class="m">เต็นท์ 4×6 × 2</span><span>฿200</span></div>
+              <div class="cr"><span class="m">เก้าอี้ × 40</span><span>฿80</span></div>
+              <div class="tot"><span style="font-weight:700;color:var(--navy)">ยอดที่ผู้ขอต้องชำระ</span><span class="num">฿380</span></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-o" style="flex:1;color:var(--red);border-color:#F3C9C9"><i class="ti ti-x"></i> ปฏิเสธ</button><button class="btn btn-p" style="flex:1.6"><i class="ti ti-check"></i> อนุมัติ + แจ้งยอด</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

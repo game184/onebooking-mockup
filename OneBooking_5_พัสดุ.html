@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Booking — จองยืมพัสดุออนไลน์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.2.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .qty{display:flex;align-items:center;gap:7px}
+  .qb{width:27px;height:27px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;flex:none}
+  .qb.m{border:1.5px solid var(--line-2);color:var(--navy);background:#fff}
+  .qb.p{background:var(--crimson);color:#fff}
+  .qv{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--navy);min-width:24px;text-align:center}
+  .totbar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:14px -16px -20px;padding:12px 16px}
+</style>
+</head>
+<body>
+
+<h1 class="showcase-title">ระบบจองยืมพัสดุออนไลน์</h1>
+<p class="showcase-sub">One Booking · ฝั่งผู้ใช้บริการ · อบจ. เชียงใหม่ · (โต๊ะ · เต็นท์ · เก้าอี้)</p>
+<div class="tabbar">
+  <a class="tab" href="OneBooking_1_รถสุขา.html"><i class="ti ti-truck-delivery"></i> รถสุขา</a>
+  <a class="tab" href="OneBooking_2_ห้องประชุม.html"><i class="ti ti-building"></i> ห้องประชุม</a>
+  <a class="tab on" href="OneBooking_5_พัสดุ.html"><i class="ti ti-tent"></i> ยืมพัสดุ</a>
+  <a class="tab" href="OneBooking_6_บัญชีผู้ใช้.html"><i class="ti ti-user-circle"></i> บัญชีผู้ใช้</a>
+  <a class="tab" href="OneBooking_3_Admin.html"><i class="ti ti-layout-dashboard"></i> Admin</a>
+  <a class="tab" href="OneBooking_4_Flowcharts.html"><i class="ti ti-sitemap"></i> Flowcharts</a>
+</div>
+<div class="flowbar">
+  <span class="fb">เลือกพัสดุ + จำนวน</span><span class="fb">วันที่ใช้งาน</span><span class="fb">รับเอง / จัดส่ง</span>
+  <span class="fb">เอกสาร + สรุป</span><span class="fb new">คิดเงิน อัตรา × จำนวน</span><span class="fb new">ชำระเงิน + ประเมิน</span>
+</div>
+
+<div class="grid">
+
+  <!-- 1 STEP 1 SELECT ITEMS + QTY -->
+  <div class="wrap">
+    <span class="label">1 — Step 1 · เลือกพัสดุ + จำนวน</span>
+    <span class="sublabel">ปรับจำนวน · ระบบคิดเงินอัตโนมัติ</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">เลือกพัสดุที่ต้องการยืม</div></div>
+      <div class="steps"><div class="sd on">1</div><div class="sl"></div><div class="sd wait">2</div><div class="sl"></div><div class="sd wait">3</div><div class="sl"></div><div class="sd wait">4</div><div class="sl"></div><div class="sd wait"><i class="ti ti-check" style="font-size:12px"></i></div></div>
+      <div class="body">
+        <div style="background:var(--sky);border-radius:11px;padding:9px 12px;margin-top:4px;font-size:11px;color:var(--navy)"><i class="ti ti-info-circle" style="color:var(--crimson);vertical-align:-2px"></i> อัตราตามข้อบัญญัติ อบจ. · เลือกจำนวนได้ตามสต็อกคงเหลือ</div>
+
+        <div class="roomcard on" style="margin-top:11px"><div class="ico ico-c"><i class="ti ti-table"></i></div><div style="flex:1"><div class="h">โต๊ะโฟร์เมก้า</div><div class="sub"><span class="pr">฿10</span> / ตัว · ว่าง 120</div></div>
+          <div class="qty"><div class="qb m"><i class="ti ti-minus"></i></div><span class="qv">10</span><div class="qb p"><i class="ti ti-plus"></i></div></div></div>
+
+        <div class="roomcard" style="margin-top:9px"><div class="ico ico-sky"><i class="ti ti-tent"></i></div><div style="flex:1"><div class="h">เต็นท์ 3×3 เมตร</div><div class="sub"><span class="pr">฿50</span> / หลัง · ว่าง 20</div></div>
+          <div class="qty"><div class="qb m"><i class="ti ti-minus"></i></div><span class="qv" style="color:var(--muted)">0</span><div class="qb p"><i class="ti ti-plus"></i></div></div></div>
+
+        <div class="roomcard on" style="margin-top:9px"><div class="ico ico-c"><i class="ti ti-tent"></i></div><div style="flex:1"><div class="h">เต็นท์ 4×6 เมตร</div><div class="sub"><span class="pr">฿100</span> / หลัง · ว่าง 12</div></div>
+          <div class="qty"><div class="qb m"><i class="ti ti-minus"></i></div><span class="qv">2</span><div class="qb p"><i class="ti ti-plus"></i></div></div></div>
+
+        <div class="roomcard" style="margin-top:9px"><div class="ico ico-sky"><i class="ti ti-tent"></i></div><div style="flex:1"><div class="h">เต็นท์ 5×12 เมตร</div><div class="sub"><span class="pr">฿150</span> / หลัง · ว่าง 6</div></div>
+          <div class="qty"><div class="qb m"><i class="ti ti-minus"></i></div><span class="qv" style="color:var(--muted)">0</span><div class="qb p"><i class="ti ti-plus"></i></div></div></div>
+
+        <div class="roomcard on" style="margin-top:9px"><div class="ico ico-c"><i class="ti ti-armchair"></i></div><div style="flex:1"><div class="h">เก้าอี้พลาสติก</div><div class="sub"><span class="pr">฿2</span> / ตัว · ว่าง 500</div></div>
+          <div class="qty"><div class="qb m"><i class="ti ti-minus"></i></div><span class="qv">40</span><div class="qb p"><i class="ti ti-plus"></i></div></div></div>
+
+        <div class="totbar">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><span style="font-size:12px;color:var(--muted)">เลือกแล้ว 3 รายการ</span><span class="num" style="font-size:19px;font-weight:800;color:var(--crimson)">฿380</span></div>
+          <button class="btn btn-p">ถัดไป · เลือกวันที่ <i class="ti ti-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 STEP 2 DATE -->
+  <div class="wrap">
+    <span class="label">2 — Step 2 · วันที่ใช้งาน</span>
+    <span class="sublabel">ปฏิทิน + ล็อกจองล่วงหน้า 7 วัน</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">วันที่ใช้งาน</div></div>
+      <div class="steps"><div class="sd done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="sl done"></div><div class="sd on">2</div><div class="sl"></div><div class="sd wait">3</div><div class="sl"></div><div class="sd wait">4</div><div class="sl"></div><div class="sd wait"><i class="ti ti-check" style="font-size:12px"></i></div></div>
+      <div class="body">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px"><i class="ti ti-chevron-left" style="color:var(--crimson);font-size:18px"></i><span style="font-size:14px;font-weight:700;color:var(--navy)">มิถุนายน 2569</span><i class="ti ti-chevron-right" style="color:var(--crimson);font-size:18px"></i></div>
+          <div class="cal">
+            <div class="cn">อา</div><div class="cn">จ</div><div class="cn">อ</div><div class="cn">พ</div><div class="cn">พฤ</div><div class="cn">ศ</div><div class="cn">ส</div>
+            <div class="cd e"></div><div class="cd lock">2</div><div class="cd lock">3</div><div class="cd tod lock">4</div><div class="cd lock">5</div><div class="cd lock">6</div><div class="cd lock">7</div>
+            <div class="cd lock">8</div><div class="cd lock">9</div><div class="cd lock">10</div><div class="cd av">11</div><div class="cd av">12</div><div class="cd av">13</div><div class="cd av">14</div>
+            <div class="cd av">15</div><div class="cd av">16</div><div class="cd av">17</div><div class="cd av">18</div><div class="cd av">19</div><div class="cd av">20</div><div class="cd av">21</div>
+            <div class="cd av">22</div><div class="cd sel">23</div><div class="cd av">24</div><div class="cd li">25</div><div class="cd av">26</div><div class="cd av">27</div><div class="cd av">28</div>
+            <div class="cd av">29</div><div class="cd av">30</div>
+          </div>
+          <div class="clg"><div class="cli"><div class="cdot" style="background:#FAFBFD;border:1px solid var(--line-2)"></div>ก่อน 7 วัน</div><div class="cli"><div class="cdot" style="background:#BBE9CB"></div>ว่าง</div><div class="cli"><div class="cdot" style="background:#FAD9A0"></div>เหลือน้อย</div></div>
+        </div>
+        <div style="background:var(--sky);border-radius:11px;padding:10px 12px;margin-top:11px;font-size:11px;color:var(--navy)"><i class="ti ti-calendar-clock" style="color:var(--crimson);vertical-align:-2px"></i> จองล่วงหน้าอย่างน้อย 7 วัน (วันนี้ 4 มิ.ย. → จองได้ตั้งแต่ 11 มิ.ย.) · Admin จองได้ทันที</div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-calendar-event"></i> ช่วงการยืม</div>
+          <div class="ig"><div class="ilabel">วันรับพัสดุ</div><div class="input on">จันทร์ 23 มิ.ย. 2569</div></div>
+          <div class="ig" style="margin-bottom:0"><div class="ilabel">วันคืนพัสดุ</div><div class="input">อังคาร 24 มิ.ย. 2569</div></div>
+        </div>
+        <button class="btn btn-p" style="margin-top:14px">ถัดไป · การรับพัสดุ <i class="ti ti-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 STEP 3 PICKUP/DELIVERY + REQUESTER -->
+  <div class="wrap">
+    <span class="label">3 — Step 3 · รับพัสดุ + ผู้ขอ</span>
+    <span class="sublabel">รับเอง / จัดส่ง + ข้อมูลผู้ขอ</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">การรับพัสดุ + ผู้ขอ</div></div>
+      <div class="steps"><div class="sd done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="sl done"></div><div class="sd done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="sl done"></div><div class="sd on">3</div><div class="sl"></div><div class="sd wait">4</div><div class="sl"></div><div class="sd wait"><i class="ti ti-check" style="font-size:12px"></i></div></div>
+      <div class="body">
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-package"></i> วิธีรับพัสดุ</div>
+          <div class="payopt on"><span class="rd"></span><div style="flex:1"><div class="ol">รับเอง ที่ อบจ.เชียงใหม่</div><div class="os">นัดรับ–คืนที่คลังพัสดุ อบจ.</div></div></div>
+          <div class="payopt"><span class="rd"></span><div style="flex:1"><div class="ol">ให้ อบจ. จัดส่ง</div><div class="os">ระบุสถานที่ · ค่าจัดส่งรอยืนยันนโยบาย</div></div></div>
+          <div style="font-size:10.5px;color:var(--amber);background:var(--amber-bg);border-radius:9px;padding:8px 11px;margin-top:4px"><i class="ti ti-alert-triangle" style="vertical-align:-2px"></i> กรณีจัดส่ง: เงื่อนไขค่าขนส่ง/น้ำมัน รอ อบจ. ยืนยัน</div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-user"></i> ประเภทผู้ขอ</div>
+          <div class="orgs">
+            <div class="org on"><i class="ti ti-building-community"></i><div class="n">หน่วยงานภายใน อบจ.</div></div>
+            <div class="org"><i class="ti ti-building-bank"></i><div class="n">หน่วยงานราชการ</div></div>
+            <div class="org"><i class="ti ti-briefcase"></i><div class="n">เอกชน</div></div>
+            <div class="org"><i class="ti ti-user"></i><div class="n">บุคคลธรรมดา</div></div>
+          </div>
+          <div class="ig" style="margin-top:13px"><div class="ilabel">ชื่อผู้ติดต่อ</div><div class="input on">นางสาวสมหญิง ใจงาม</div></div>
+          <div class="ig" style="margin-bottom:0"><div class="ilabel">วัตถุประสงค์การใช้งาน</div><div class="input">งานบุญประจำปีของชุมชน</div></div>
+        </div>
+        <button class="btn btn-p" style="margin-top:14px">ถัดไป · เอกสาร + สรุป <i class="ti ti-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 STEP 4 DOCS + SUMMARY -->
+  <div class="wrap">
+    <span class="label">4 — Step 4 · เอกสาร + สรุป</span>
+    <span class="sublabel">แนบเอกสาร + ตรวจสอบยอด</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">เอกสาร + สรุป</div></div>
+      <div class="steps"><div class="sd done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="sl done"></div><div class="sd done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="sl done"></div><div class="sd done"><i class="ti ti-check" style="font-size:12px"></i></div><div class="sl done"></div><div class="sd on">4</div><div class="sl"></div><div class="sd wait"><i class="ti ti-check" style="font-size:12px"></i></div></div>
+      <div class="body">
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-paperclip"></i> เอกสารประกอบ <span class="req">จำเป็น</span></div>
+          <div class="uok"><i class="ti ti-file-text f"></i><span class="nm">หนังสือราชการขอยืมพัสดุ.pdf</span><i class="ti ti-circle-check-filled c"></i></div>
+          <div class="up" style="margin-top:9px"><i class="ti ti-cloud-upload"></i><p>แนบเอกสารเพิ่มเติม (ถ้ามี)</p><span class="b"><i class="ti ti-upload"></i> เลือกไฟล์</span></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-receipt"></i> สรุปรายการ + ค่าบริการ</div>
+          <div class="summ">
+            <div class="srow"><span class="sl2">โต๊ะโฟร์เมก้า × 10</span><span class="sv">฿100</span></div>
+            <div class="srow"><span class="sl2">เต็นท์ 4×6 ม. × 2</span><span class="sv">฿200</span></div>
+            <div class="srow"><span class="sl2">เก้าอี้พลาสติก × 40</span><span class="sv">฿80</span></div>
+            <div class="srow"><span class="sl2">วันใช้งาน</span><span class="sv">23–24 มิ.ย. 2569</span></div>
+            <div class="srow"><span class="sl2">การรับ</span><span class="sv">รับเอง ที่ อบจ.</span></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line-2);margin-top:11px;padding-top:11px"><span style="font-size:13px;font-weight:700;color:var(--navy)">รวมค่าบริการ</span><span class="num" style="font-size:20px;font-weight:800;color:var(--crimson)">฿380</span></div>
+          <div style="font-size:10.5px;color:var(--green);background:var(--green-bg);border-radius:9px;padding:8px 11px;margin-top:10px"><i class="ti ti-discount-check" style="vertical-align:-2px"></i> หน่วยงานภายใน อบจ. = ยกเว้นค่าบริการ 100% โดยอัตโนมัติ</div>
+        </div>
+        <button class="btn btn-p" style="margin-top:14px"><i class="ti ti-send"></i> ส่งคำขอยืมพัสดุ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 SUCCESS + STATUS -->
+  <div class="wrap">
+    <span class="label">5 — ส่งคำขอสำเร็จ + สถานะ</span>
+    <span class="sublabel">เลขคำขอ + ไทม์ไลน์</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="title" style="text-align:center">ส่งคำขอสำเร็จ</div></div>
+      <div class="body">
+        <div class="succ"><i class="ti ti-check"></i></div>
+        <div style="text-align:center;font-size:16px;font-weight:700;color:var(--navy)">ส่งคำขอยืมพัสดุแล้ว</div>
+        <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:4px">เจ้าหน้าที่จะตรวจสอบและแจ้งผลผ่านระบบ</div>
+        <div class="bkid"><div class="l">เลขที่คำขอ</div><div class="c">PS-2569-0142</div></div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-timeline-event"></i> สถานะคำขอ</div>
+          <div class="tl">
+            <div class="ti2"><div class="tdot done"><i class="ti ti-check"></i></div><div><div class="tt">ส่งคำขอแล้ว</div><div class="tm">23 มิ.ย. 2569 · 09:41</div></div></div>
+            <div class="ti2"><div class="tdot act"><i class="ti ti-search"></i></div><div><div class="tt a">กำลังตรวจสอบ</div><div class="tm">เจ้าหน้าที่พัสดุกำลังพิจารณา</div></div></div>
+            <div class="ti2"><div class="tdot wait"><i class="ti ti-cash"></i></div><div><div class="tt m">แจ้งชำระเงิน / ยกเว้น</div><div class="tm">รอผลอนุมัติ</div></div></div>
+            <div class="ti2"><div class="tdot wait"><i class="ti ti-package"></i></div><div><div class="tt m">ยืนยันการจอง · นัดรับ</div><div class="tm">—</div></div></div>
+          </div>
+        </div>
+        <button class="btn btn-o" style="margin-top:6px">ดูการจองของฉัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 PAYMENT -->
+  <div class="wrap">
+    <span class="label">6 — ชำระเงิน</span>
+    <span class="sublabel">โอน + แนบสลิป</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">ชำระเงิน</div></div>
+      <div class="body">
+        <div style="background:var(--navy);border-radius:16px;padding:15px;margin-top:8px;color:#fff">
+          <div style="font-size:11px;color:var(--sky-2)">ยอดที่ต้องชำระ · PS-2569-0142</div>
+          <div class="num" style="font-size:28px;font-weight:800;margin-top:3px">฿380</div>
+          <div style="font-size:11px;color:var(--sky-2);margin-top:3px">เงื่อนไข: ชำระเต็มจำนวน (อนุมัติโดยเจ้าหน้าที่)</div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-building-bank"></i> โอนเข้าบัญชี อบจ.เชียงใหม่</div>
+          <div class="summ" style="border-left-color:var(--crimson)">
+            <div class="srow"><span class="sl2">ธนาคาร</span><span class="sv">กรุงไทย · เซ็นทรัลเฟสติวัล</span></div>
+            <div class="srow"><span class="sl2">เลขบัญชี</span><span class="sv num">xxx-x-xxxxx-x</span></div>
+            <div class="srow"><span class="sl2">จำนวน</span><span class="sv num">฿380</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-receipt-2"></i> แนบหลักฐานการโอน <span class="req">จำเป็น</span></div>
+          <div class="up"><i class="ti ti-cloud-upload"></i><p>อัปโหลดสลิปการโอนเงิน</p><span class="b"><i class="ti ti-camera"></i> ถ่าย/เลือกรูป</span></div>
+        </div>
+        <button class="btn btn-p" style="margin-top:14px"><i class="ti ti-send"></i> ยืนยันการชำระเงิน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 PAYMENT WAIVED -->
+  <div class="wrap">
+    <span class="label">7 — ชำระเงิน · ยกเว้นค่าบริการ</span>
+    <span class="sublabel">หน่วยงานภายใน · ฿0</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">ยืนยันการจอง</div></div>
+      <div class="body">
+        <div style="background:var(--green-bg);border:1px solid #BBE9CB;border-radius:16px;padding:16px;margin-top:8px;text-align:center">
+          <div class="pill p-green" style="margin-bottom:8px"><i class="ti ti-discount-check"></i> ยกเว้นค่าบริการ 100%</div>
+          <div class="num" style="font-size:30px;font-weight:800;color:var(--green)">฿0</div>
+          <div style="font-size:11.5px;color:#15803D;margin-top:4px">หน่วยงานภายใน อบจ. · ไม่ต้องชำระเงิน</div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-list-details"></i> สรุปรายการยืม</div>
+          <div class="summ">
+            <div class="srow"><span class="sl2">โต๊ะโฟร์เมก้า × 10</span><span class="sv">ยกเว้น</span></div>
+            <div class="srow"><span class="sl2">เต็นท์ 4×6 ม. × 2</span><span class="sv">ยกเว้น</span></div>
+            <div class="srow"><span class="sl2">เก้าอี้พลาสติก × 40</span><span class="sv">ยกเว้น</span></div>
+            <div class="srow"><span class="sl2">วันใช้งาน</span><span class="sv">23–24 มิ.ย. 2569</span></div>
+          </div>
+        </div>
+        <div style="background:var(--sky);border-radius:12px;padding:11px 13px;margin-top:11px;font-size:11.5px;color:var(--navy)"><i class="ti ti-info-circle" style="color:var(--crimson);vertical-align:-2px"></i> เมื่อยืนยันแล้ว ถือเป็นการจองสมบูรณ์ทันที</div>
+        <button class="btn btn-p" style="margin-top:14px"><i class="ti ti-circle-check"></i> ยืนยันการจอง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 MY BOOKINGS -->
+  <div class="wrap">
+    <span class="label">8 — การจองของฉัน</span>
+    <span class="sublabel">ประวัติ + สถานะ</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">การจองของฉัน</div></div>
+      <div class="body">
+        <div class="chips" style="margin-top:6px"><span class="chip on">ทั้งหมด</span><span class="chip">รออนุมัติ</span><span class="chip">รอชำระ</span><span class="chip">ยืนยันแล้ว</span></div>
+
+        <div class="bcard" style="border-left-color:var(--amber)">
+          <div class="bh"><div><div class="bid">PS-2569-0142</div><div class="bnm">โต๊ะ ×10 · เต็นท์ ×2 · เก้าอี้ ×40</div><div class="bdt"><i class="ti ti-calendar"></i> 23–24 มิ.ย. 2569 · <i class="ti ti-package"></i> รับเอง</div></div><span class="pill p-amber">กำลังตรวจสอบ</span></div>
+        </div>
+
+        <div class="bcard">
+          <div class="bh"><div><div class="bid">PS-2569-0120</div><div class="bnm">เต็นท์ 5×12 ม. ×1 · เก้าอี้ ×100</div><div class="bdt"><i class="ti ti-calendar"></i> 18 มิ.ย. 2569 · <i class="ti ti-cash"></i> ฿250</div></div><span class="pill p-pink">รอชำระเงิน</span></div>
+          <div class="bact"><button class="ab ab-y"><i class="ti ti-cash"></i> ชำระเงิน</button><button class="ab ab-v"><i class="ti ti-eye"></i> รายละเอียด</button></div>
+        </div>
+
+        <div class="bcard" style="border-left-color:var(--green)">
+          <div class="bh"><div><div class="bid">PS-2569-0098</div><div class="bnm">โต๊ะ ×20 · เก้าอี้ ×80</div><div class="bdt"><i class="ti ti-calendar"></i> 5 มิ.ย. 2569 · <i class="ti ti-discount-check"></i> ยกเว้น</div></div><span class="pill p-green">เสร็จสิ้น</span></div>
+          <div class="bact"><button class="ab ab-v"><i class="ti ti-star"></i> ประเมินผล</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 RATING -->
+  <div class="wrap">
+    <span class="label">9 — ประเมินผล</span>
+    <span class="sublabel">แบบความพึงพอใจ</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">ประเมินการใช้บริการ</div></div>
+      <div class="body">
+        <div style="text-align:center;margin-top:14px"><div style="font-size:15px;font-weight:700;color:var(--navy)">การประเมินความพึงพอใจการยืมพัสดุ</div><div style="font-size:11.5px;color:var(--muted);margin-top:4px">PS-2569-0098 · โต๊ะ ×20 · เก้าอี้ ×80</div></div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:600;color:var(--navy);text-align:center;margin-bottom:4px">แบบความพึงพอใจ</div>
+          <div style="font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:12px">ท่านมีความพึงพอใจการใช้บริการในระดับใด</div>
+          <div class="stars" style="justify-content:center;font-size:30px"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i></div>
+          <div style="text-align:center;font-size:12px;color:var(--crimson);font-weight:600;margin-top:8px">พอใจมาก</div>
+        </div>
+        <div class="card">
+          <div class="ilabel">ความคิดเห็นเพิ่มเติม</div>
+          <div class="input" style="height:74px;color:var(--muted)">พัสดุสภาพดี เจ้าหน้าที่ส่งมอบรวดเร็ว...</div>
+        </div>
+        <button class="btn btn-p" style="margin-top:14px"><i class="ti ti-send"></i> ส่งแบบประเมิน</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -17,6 +17,8 @@
 <div class="tabbar">
   <a class="tab" href="OneBooking_1_รถสุขา.html"><i class="ti ti-truck-delivery"></i> รถสุขา</a>
   <a class="tab" href="OneBooking_2_ห้องประชุม.html"><i class="ti ti-building"></i> ห้องประชุม</a>
+  <a class="tab" href="OneBooking_5_พัสดุ.html"><i class="ti ti-tent"></i> ยืมพัสดุ</a>
+  <a class="tab" href="OneBooking_6_บัญชีผู้ใช้.html"><i class="ti ti-user-circle"></i> บัญชีผู้ใช้</a>
   <a class="tab on" href="OneBooking_3_Admin.html"><i class="ti ti-layout-dashboard"></i> Admin</a>
   <a class="tab" href="OneBooking_4_Flowcharts.html"><i class="ti ti-sitemap"></i> Flowcharts</a>
 </div>
@@ -30,12 +32,12 @@
   <!-- 1 DASHBOARD -->
   <div class="wrap">
     <span class="label">1 — Super Admin · ภาพรวมทั้งหมด<span class="badge">v2</span></span>
-    <span class="sublabel">เห็นทุกประเภทการจอง (รถสุขา + ห้องประชุม)</span>
+    <span class="sublabel">เห็นทุกประเภทการจอง (รถสุขา + ห้องประชุม + ยืมพัสดุ)</span>
     <div class="phone">
       <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
       <div class="nav"><div class="logo">Admin <b>Panel</b></div><span class="pill" style="background:var(--navy);color:#fff;font-size:10px"><i class="ti ti-shield-check"></i> Super Admin</span></div>
       <div class="body">
-        <div style="background:var(--sky);border-radius:11px;padding:9px 12px;margin-top:6px;font-size:11px;color:var(--navy)"><i class="ti ti-eye" style="vertical-align:-2px;color:var(--crimson)"></i> มุมมอง Super Admin · เห็นทั้งรถสุขาและห้องประชุม</div>
+        <div style="background:var(--sky);border-radius:11px;padding:9px 12px;margin-top:6px;font-size:11px;color:var(--navy)"><i class="ti ti-eye" style="vertical-align:-2px;color:var(--crimson)"></i> มุมมอง Super Admin · เห็นทั้งรถสุขา ห้องประชุม และยืมพัสดุ</div>
         <div style="font-size:12px;color:var(--muted);padding:8px 2px 4px">ภาพรวมทุกประเภท · มิถุนายน 2569</div>
         <div class="stat">
           <div class="sc"><div class="n">47</div><div class="l">การจองทั้งหมด</div></div>
@@ -57,6 +59,9 @@
           </div>
           <div class="bcard" style="border-left-color:var(--navy)">
             <div class="bh"><div><div class="bid">RM-2569-00318</div><div class="bnm">ประชุมสภา ครั้งที่ 3</div><div class="bdt"><i class="ti ti-clock"></i>23 มิ.ย. · <i class="ti ti-building"></i>ห้องสภา ชั้น 3</div></div><span class="pill p-pink">ใหม่</span></div>
+          </div>
+          <div class="bcard" style="border-left-color:var(--crimson)">
+            <div class="bh"><div><div class="bid">PS-2569-0142</div><div class="bnm">ชุมชนบ้านริมปิง · ยืมพัสดุ</div><div class="bdt"><i class="ti ti-calendar"></i>23 มิ.ย. · <i class="ti ti-tent"></i>เต็นท์+โต๊ะ+เก้าอี้</div></div><span class="pill p-pink">ใหม่</span></div>
           </div>
         </div>
         <div class="card">
@@ -271,6 +276,72 @@
         <div class="btn-row" style="margin-top:14px"><button class="btn btn-o" style="flex:1"><i class="ti ti-file-spreadsheet"></i> Excel</button><button class="btn btn-p" style="flex:1"><i class="ti ti-file-type-pdf"></i> PDF</button></div>
       </div>
       <div class="bnav"><div class="ni"><i class="ti ti-chart-bar"></i><span class="l">ภาพรวม</span></div><div class="ni"><i class="ti ti-clipboard-list"></i><span class="l">การจอง</span></div><div class="ni"><i class="ti ti-truck"></i><span class="l">Fleet</span></div><div class="ni on"><i class="ti ti-report"></i><span class="l">รายงาน</span></div></div>
+    </div>
+  </div>
+
+  <!-- 8 APPROVE พัสดุ -->
+  <div class="wrap">
+    <span class="label">8 — ตรวจสอบ / อนุมัติ ยืมพัสดุ<span class="badge">ใหม่</span></span>
+    <span class="sublabel">เช็กสต็อก + คำนวณ อัตรา × จำนวน</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">ตรวจสอบคำขอยืมพัสดุ</div></div>
+      <div class="body">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px"><div class="num" style="font-size:15px;font-weight:800;color:var(--navy)">PS-2569-0142</div><span class="pill p-amber">รอตรวจสอบ</span></div>
+          <div class="summ">
+            <div class="srow"><span class="sl2">ผู้จอง</span><span class="sv">นางสาวสมหญิง ใจงาม</span></div>
+            <div class="srow"><span class="sl2">หน่วยงาน</span><span class="sv">ชุมชนบ้านริมปิง</span></div>
+            <div class="srow"><span class="sl2">วันใช้งาน</span><span class="sv">23–24 มิ.ย. 2569</span></div>
+            <div class="srow"><span class="sl2">การรับ</span><span class="sv">รับเอง ที่ อบจ.</span></div>
+            <div class="srow"><span class="sl2">หนังสือราชการ</span><span class="sv" style="color:var(--green)"><i class="ti ti-circle-check-filled"></i> แนบแล้ว</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-checklist"></i> รายการที่ขอยืม + เช็กสต็อก</div>
+          <div class="frow"><div class="ico ico-sky" style="width:34px;height:34px;font-size:16px"><i class="ti ti-table"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">โต๊ะโฟร์เมก้า × 10</div><div class="sub">฿10/ตัว · คงเหลือ 120</div></div><span class="pill p-green">พอ</span></div>
+          <div class="frow"><div class="ico ico-sky" style="width:34px;height:34px;font-size:16px"><i class="ti ti-tent"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">เต็นท์ 4×6 ม. × 2</div><div class="sub">฿100/หลัง · คงเหลือ 12</div></div><span class="pill p-green">พอ</span></div>
+          <div class="frow"><div class="ico ico-sky" style="width:34px;height:34px;font-size:16px"><i class="ti ti-armchair"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">เก้าอี้พลาสติก × 40</div><div class="sub">฿2/ตัว · คงเหลือ 500</div></div><span class="pill p-green">พอ</span></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><i class="ti ti-cash-banknote"></i> เงื่อนไขการชำระเงิน</div>
+          <div style="font-size:10.5px;color:var(--muted);margin-bottom:10px"><i class="ti ti-info-circle" style="vertical-align:-2px"></i> หน่วยงานภายใน อบจ. = ยกเว้นอัตโนมัติ · หน่วยงานอื่นเลือกด้านล่าง</div>
+          <div class="payopt on"><span class="rd"></span><div style="flex:1"><div class="ol">ชำระเต็มจำนวน</div><div class="os">คิดจาก อัตรา × จำนวน</div></div></div>
+          <div class="payopt"><span class="rd"></span><div style="flex:1"><div class="ol">ยกเว้น 100%</div><div class="os">หน่วยงานภายใน อบจ. · ยืนยันสมบูรณ์ทันที</div></div></div>
+          <div style="background:var(--bg);border-radius:12px;padding:12px 13px;margin-top:11px">
+            <div style="font-size:11px;font-weight:600;color:var(--navy);margin-bottom:8px"><i class="ti ti-calculator" style="color:var(--crimson);vertical-align:-2px"></i> สรุปค่าใช้จ่ายของผู้ขอ (คำนวณอัตโนมัติ)</div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--muted)">โต๊ะโฟร์เมก้า × 10</span><span style="color:var(--navy);font-weight:600">฿100</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--muted)">เต็นท์ 4×6 ม. × 2</span><span style="color:var(--navy);font-weight:600">฿200</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">เก้าอี้พลาสติก × 40</span><span style="color:var(--navy);font-weight:600">฿80</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line-2);margin-top:9px;padding-top:9px"><span style="font-size:12.5px;font-weight:700;color:var(--navy)">ยอดที่ผู้ขอต้องชำระ</span><span class="num" style="font-size:18px;font-weight:800;color:var(--crimson)">฿380</span></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:14px"><button class="btn btn-o" style="flex:1;color:var(--red);border-color:#F3C9C9"><i class="ti ti-x"></i> ปฏิเสธ</button><button class="btn btn-p" style="flex:2"><i class="ti ti-check"></i> อนุมัติ + แจ้งยอด</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 STOCK พัสดุ -->
+  <div class="wrap">
+    <span class="label">9 — จัดการสต็อกพัสดุ<span class="badge">ใหม่</span></span>
+    <span class="sublabel">รายการ + คงเหลือ + อัตรา</span>
+    <div class="phone">
+      <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="nav"><div class="title">คลังพัสดุ</div><div class="bell"><i class="ti ti-plus"></i></div></div>
+      <div class="body">
+        <div class="chips" style="margin:6px 0 2px"><div class="chip"><i class="ti ti-truck-delivery"></i> รถสุขา</div><div class="chip"><i class="ti ti-building"></i> ห้องประชุม</div><div class="chip on"><i class="ti ti-tent"></i> พัสดุ</div></div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="ctitle" style="margin-bottom:0"><i class="ti ti-packages"></i> รายการพัสดุ</div><span class="pill p-green">5 รายการ</span></div>
+          <div class="frow"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-table"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">โต๊ะโฟร์เมก้า</div><div class="sub">฿10/ตัว · คงเหลือ 120</div></div><i class="ti ti-edit" style="color:var(--muted)"></i></div>
+          <div class="frow"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-tent"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">เต็นท์ 3×3 เมตร</div><div class="sub">฿50/หลัง · คงเหลือ 20</div></div><i class="ti ti-edit" style="color:var(--muted)"></i></div>
+          <div class="frow"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-tent"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">เต็นท์ 4×6 เมตร</div><div class="sub">฿100/หลัง · คงเหลือ 12</div></div><i class="ti ti-edit" style="color:var(--muted)"></i></div>
+          <div class="frow"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-tent"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">เต็นท์ 5×12 เมตร</div><div class="sub">฿150/หลัง · คงเหลือ 6</div></div><i class="ti ti-edit" style="color:var(--muted)"></i></div>
+          <div class="frow"><div class="ico ico-sky" style="width:36px;height:36px;font-size:17px"><i class="ti ti-armchair"></i></div><div style="flex:1"><div class="h" style="font-size:12.5px">เก้าอี้พลาสติก</div><div class="sub">฿2/ตัว · คงเหลือ 500</div></div><i class="ti ti-edit" style="color:var(--muted)"></i></div>
+        </div>
+        <button class="btn btn-o" style="margin-top:12px"><i class="ti ti-plus"></i> เพิ่มรายการพัสดุ / แก้อัตรา</button>
+        <div style="background:var(--sky);border-radius:12px;padding:11px 13px;margin-top:12px;font-size:11.5px;color:var(--navy);display:flex;gap:8px;align-items:center"><i class="ti ti-bulb" style="color:var(--crimson);font-size:17px"></i> เพิ่ม/แก้รายการ จำนวนคงเหลือ และอัตราได้เอง — ตามข้อบัญญัติ (รองรับรายการ ๒.๑–๒.๓ ที่เหลือ)</div>
+      </div>
+      <div class="bnav"><div class="ni"><i class="ti ti-chart-bar"></i><span class="l">ภาพรวม</span></div><div class="ni"><i class="ti ti-clipboard-list"></i><span class="l">การจอง</span></div><div class="ni on"><i class="ti ti-truck"></i><span class="l">คลัง</span></div><div class="ni"><i class="ti ti-report"></i><span class="l">รายงาน</span></div></div>
     </div>
   </div>
 
