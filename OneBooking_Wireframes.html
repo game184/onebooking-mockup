@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Booking — Wireframes (Responsive)</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Kanit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wf-kit.css">
+<script>if(new URLSearchParams(location.search).get("theme")==="mockup")document.write('<link rel="stylesheet" href="wf-theme-mockup.css">')</script>
+<style>
+  .index{max-width:1080px;margin:0 auto;padding:32px 24px;font-family:'Sarabun',sans-serif}
+  .index h1{font-size:26px} .index h2{margin-top:28px;font-size:18px;border-bottom:1px solid #ccc;padding-bottom:6px}
+  .index ol{padding-left:22px} .index li{margin:4px 0} .index a{color:#1B2A5C}
+  .index .bp a{margin-right:10px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="wf-screens.js"></script>
+<script>
+(function(){
+  const q = new URLSearchParams(location.search);
+  const id = q.get('s');
+  const app = document.getElementById('app');
+  const S = WF.screens;
+  if (id) {
+    const s = S.find(x => x.id === id);
+    if (!s) { app.innerHTML = '<p style="padding:24px">ไม่พบจอ ' + id + '</p>'; return; }
+    document.title = (s.g.no + ' ' + s.title + ' — One Booking Wireframe');
+    app.innerHTML = s.render();
+    return;
+  }
+  // index page
+  let html = '<div class="index"><h1>One Booking — Wireframe (Responsive)</h1><p>ต้นแบบโครงร่างหน้าจอ (Low-fidelity) ทั้งหมด ' + S.length + ' จอ · ย่อ/ขยายหน้าต่างเพื่อดูการจัดวางแบบ Desktop / Tablet / Mobile</p>';
+  WF.groups.forEach(g => {
+    html += '<h2>' + g.no + ' ' + g.name + ' <small style="font-weight:400;color:#666">(สอดคล้องข้อ ' + g.tor + ' ของ TOR)</small></h2><ol>';
+    S.filter(s => s.g === g).forEach(s => { html += '<li><a href="?s=' + s.id + '">' + s.title + '</a> <a href="?s=' + s.id + '&theme=mockup" style="font-size:12px">[mockup]</a> <span style="color:#888;font-size:13px">' + s.en + '</span></li>'; });
+    html += '</ol>';
+  });
+  html += '</div>';
+  app.innerHTML = html;
+})();
+</script>
+</body>
+</html>

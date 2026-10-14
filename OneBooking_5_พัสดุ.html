@@ -16,6 +16,12 @@
   .qb.p{background:var(--crimson);color:#fff}
   .qv{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--navy);min-width:24px;text-align:center}
   .totbar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:14px -16px -20px;padding:12px 16px}
+  .pthumb{width:52px;height:52px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:25px;background:linear-gradient(135deg,#EAF1FB,#FBEAF0);color:var(--navy);border:1px solid var(--line-2);position:relative}
+  .pthumb .cam{position:absolute;bottom:-3px;right:-3px;width:16px;height:16px;border-radius:5px;background:#fff;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--muted)}
+  .stk{font-size:10.5px;font-weight:600;padding:1px 8px;border-radius:999px}
+  .stk.ok{background:var(--green-bg);color:#15803D}.stk.low{background:var(--amber-bg);color:#B45309}.stk.tbd{background:var(--bg);color:var(--muted)}
+  .cd.buf{background:#FCEBD5;color:#B45309;border:1px dashed #E7A44E;text-decoration:none;cursor:not-allowed}
+  .cd.urg{background:var(--crimson-soft);color:#993556}
 </style>
 </head>
 <body>
@@ -46,21 +52,21 @@
       <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">เลือกพัสดุที่ต้องการยืม</div></div>
       <div class="steps"><div class="sd on">1</div><div class="sl"></div><div class="sd wait">2</div><div class="sl"></div><div class="sd wait">3</div><div class="sl"></div><div class="sd wait">4</div><div class="sl"></div><div class="sd wait"><i class="ti ti-check" style="font-size:12px"></i></div></div>
       <div class="body">
-        <div style="background:var(--sky);border-radius:11px;padding:9px 12px;margin-top:4px;font-size:11px;color:var(--navy)"><i class="ti ti-info-circle" style="color:var(--crimson);vertical-align:-2px"></i> อัตราตามข้อบัญญัติ อบจ. · เลือกจำนวนได้ตามสต็อกคงเหลือ</div>
+        <div style="background:var(--sky);border-radius:11px;padding:9px 12px;margin-top:4px;font-size:11px;color:var(--navy)"><i class="ti ti-info-circle" style="color:var(--crimson);vertical-align:-2px"></i> อัตราตามข้อบัญญัติ อบจ. · แสดงจำนวนคงเหลือแบบเรียลไทม์ · เลือกได้ไม่เกินสต็อก</div>
 
-        <div class="roomcard on" style="margin-top:11px"><div class="ico ico-c"><i class="ti ti-table"></i></div><div style="flex:1"><div class="h">โต๊ะโฟร์เมก้า</div><div class="sub"><span class="pr">฿10</span> / ตัว · ว่าง 120</div></div>
+        <div class="roomcard on" style="margin-top:11px"><div class="pthumb"><i class="ti ti-table"></i><span class="cam"><i class="ti ti-photo"></i></span></div><div style="flex:1"><div class="h">โต๊ะโฟร์เมก้า</div><div class="sub"><span class="pr">฿10</span> / ตัว · <span class="stk ok">คงเหลือ 30</span></div></div>
           <div class="qty"><div class="qb m"><i class="ti ti-minus"></i></div><span class="qv">10</span><div class="qb p"><i class="ti ti-plus"></i></div></div></div>
 
-        <div class="roomcard" style="margin-top:9px"><div class="ico ico-sky"><i class="ti ti-tent"></i></div><div style="flex:1"><div class="h">เต็นท์ 3×3 เมตร</div><div class="sub"><span class="pr">฿50</span> / หลัง · ว่าง 20</div></div>
+        <div class="roomcard" style="margin-top:9px"><div class="pthumb"><i class="ti ti-tent"></i><span class="cam"><i class="ti ti-photo"></i></span></div><div style="flex:1"><div class="h">เต็นท์ 3×3 เมตร</div><div class="sub"><span class="pr">฿50</span> / หลัง · <span class="stk ok">คงเหลือ 30</span></div></div>
           <div class="qty"><div class="qb m"><i class="ti ti-minus"></i></div><span class="qv" style="color:var(--muted)">0</span><div class="qb p"><i class="ti ti-plus"></i></div></div></div>
 
-        <div class="roomcard on" style="margin-top:9px"><div class="ico ico-c"><i class="ti ti-tent"></i></div><div style="flex:1"><div class="h">เต็นท์ 4×6 เมตร</div><div class="sub"><span class="pr">฿100</span> / หลัง · ว่าง 12</div></div>
+        <div class="roomcard on" style="margin-top:9px"><div class="pthumb"><i class="ti ti-tent"></i><span class="cam"><i class="ti ti-photo"></i></span></div><div style="flex:1"><div class="h">เต็นท์ 4×6 เมตร</div><div class="sub"><span class="pr">฿100</span> / หลัง · <span class="stk low">คงเหลือ 10</span></div></div>
           <div class="qty"><div class="qb m"><i class="ti ti-minus"></i></div><span class="qv">2</span><div class="qb p"><i class="ti ti-plus"></i></div></div></div>
 
-        <div class="roomcard" style="margin-top:9px"><div class="ico ico-sky"><i class="ti ti-tent"></i></div><div style="flex:1"><div class="h">เต็นท์ 5×12 เมตร</div><div class="sub"><span class="pr">฿150</span> / หลัง · ว่าง 6</div></div>
+        <div class="roomcard" style="margin-top:9px"><div class="pthumb"><i class="ti ti-tent"></i><span class="cam"><i class="ti ti-photo"></i></span></div><div style="flex:1"><div class="h">เต็นท์ 5×12 เมตร</div><div class="sub"><span class="pr">฿150</span> / หลัง · <span class="stk tbd">รอกำหนดสต็อก</span></div></div>
           <div class="qty"><div class="qb m"><i class="ti ti-minus"></i></div><span class="qv" style="color:var(--muted)">0</span><div class="qb p"><i class="ti ti-plus"></i></div></div></div>
 
-        <div class="roomcard on" style="margin-top:9px"><div class="ico ico-c"><i class="ti ti-armchair"></i></div><div style="flex:1"><div class="h">เก้าอี้พลาสติก</div><div class="sub"><span class="pr">฿2</span> / ตัว · ว่าง 500</div></div>
+        <div class="roomcard on" style="margin-top:9px"><div class="pthumb"><i class="ti ti-armchair"></i><span class="cam"><i class="ti ti-photo"></i></span></div><div style="flex:1"><div class="h">เก้าอี้พลาสติก</div><div class="sub"><span class="pr">฿2</span> / ตัว · <span class="stk ok">คงเหลือ 300</span></div></div>
           <div class="qty"><div class="qb m"><i class="ti ti-minus"></i></div><span class="qv">40</span><div class="qb p"><i class="ti ti-plus"></i></div></div></div>
 
         <div class="totbar">
@@ -74,7 +80,7 @@
   <!-- 2 STEP 2 DATE -->
   <div class="wrap">
     <span class="label">2 — Step 2 · วันที่ใช้งาน</span>
-    <span class="sublabel">ปฏิทิน + ล็อกจองล่วงหน้า 7 วัน</span>
+    <span class="sublabel">ล็อก ±1 วัน (ขนส่ง) + งานด่วนติดต่อแอดมิน</span>
     <div class="phone">
       <div class="sbar"><span class="t">9:41</span><span class="ic"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
       <div class="nav"><div class="back"><i class="ti ti-arrow-left"></i></div><div class="title">วันที่ใช้งาน</div></div>
@@ -84,19 +90,23 @@
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px"><i class="ti ti-chevron-left" style="color:var(--crimson);font-size:18px"></i><span style="font-size:14px;font-weight:700;color:var(--navy)">มิถุนายน 2569</span><i class="ti ti-chevron-right" style="color:var(--crimson);font-size:18px"></i></div>
           <div class="cal">
             <div class="cn">อา</div><div class="cn">จ</div><div class="cn">อ</div><div class="cn">พ</div><div class="cn">พฤ</div><div class="cn">ศ</div><div class="cn">ส</div>
-            <div class="cd e"></div><div class="cd lock">2</div><div class="cd lock">3</div><div class="cd tod lock">4</div><div class="cd lock">5</div><div class="cd lock">6</div><div class="cd lock">7</div>
-            <div class="cd lock">8</div><div class="cd lock">9</div><div class="cd lock">10</div><div class="cd av">11</div><div class="cd av">12</div><div class="cd av">13</div><div class="cd av">14</div>
-            <div class="cd av">15</div><div class="cd av">16</div><div class="cd av">17</div><div class="cd av">18</div><div class="cd av">19</div><div class="cd av">20</div><div class="cd av">21</div>
-            <div class="cd av">22</div><div class="cd sel">23</div><div class="cd av">24</div><div class="cd li">25</div><div class="cd av">26</div><div class="cd av">27</div><div class="cd av">28</div>
+            <div class="cd e"></div><div class="cd lock">2</div><div class="cd lock">3</div><div class="cd tod urg">4</div><div class="cd urg">5</div><div class="cd urg">6</div><div class="cd urg">7</div>
+            <div class="cd urg">8</div><div class="cd urg">9</div><div class="cd urg">10</div><div class="cd av">11</div><div class="cd av">12</div><div class="cd av">13</div><div class="cd av">14</div>
+            <div class="cd av">15</div><div class="cd av">16</div><div class="cd fu">17</div><div class="cd av">18</div><div class="cd av">19</div><div class="cd av">20</div><div class="cd av">21</div>
+            <div class="cd buf">22</div><div class="cd sel">23</div><div class="cd buf">24</div><div class="cd li">25</div><div class="cd av">26</div><div class="cd av">27</div><div class="cd av">28</div>
             <div class="cd av">29</div><div class="cd av">30</div>
           </div>
-          <div class="clg"><div class="cli"><div class="cdot" style="background:#FAFBFD;border:1px solid var(--line-2)"></div>ก่อน 7 วัน</div><div class="cli"><div class="cdot" style="background:#BBE9CB"></div>ว่าง</div><div class="cli"><div class="cdot" style="background:#FAD9A0"></div>เหลือน้อย</div></div>
+          <div class="clg"><div class="cli"><div class="cdot" style="background:#BBE9CB"></div>ว่าง</div><div class="cli"><div class="cdot" style="background:#C11558"></div>วันใช้งาน</div><div class="cli"><div class="cdot" style="background:#FCEBD5;border:1px dashed #E7A44E"></div>ล็อกขนส่ง ±1</div><div class="cli"><div class="cdot" style="background:#FCE7EE"></div>งานด่วน</div><div class="cli"><div class="cdot" style="background:#F6BFBF"></div>เต็ม</div></div>
         </div>
-        <div style="background:var(--sky);border-radius:11px;padding:10px 12px;margin-top:11px;font-size:11px;color:var(--navy)"><i class="ti ti-calendar-clock" style="color:var(--crimson);vertical-align:-2px"></i> จองล่วงหน้าอย่างน้อย 7 วัน (วันนี้ 4 มิ.ย. → จองได้ตั้งแต่ 11 มิ.ย.) · Admin จองได้ทันที</div>
+        <div style="background:var(--crimson-soft);border-radius:11px;padding:10px 12px;margin-top:11px;font-size:11px;color:#993556"><i class="ti ti-bolt" style="vertical-align:-2px"></i> <b>งานด่วน:</b> จองน้อยกว่า 7 วัน (5–10 มิ.ย.) กรุณาติดต่อเจ้าหน้าที่ (แอดมิน) โทร. 053-xxx-xxx เพื่อพิจารณาเป็นกรณี</div>
+        <div style="background:var(--amber-bg);border-radius:11px;padding:10px 12px;margin-top:9px;font-size:11px;color:#B45309"><i class="ti ti-truck-delivery" style="vertical-align:-2px"></i> ระบบล็อกวัน<b>ก่อน–หลังวันใช้งาน 1 วัน</b>โดยอัตโนมัติ (สำหรับขนส่งและจัดเก็บพัสดุ) — เลือกใช้ 23 → ล็อก 22 และ 24</div>
         <div class="card">
-          <div class="ctitle"><i class="ti ti-calendar-event"></i> ช่วงการยืม</div>
-          <div class="ig"><div class="ilabel">วันรับพัสดุ</div><div class="input on">จันทร์ 23 มิ.ย. 2569</div></div>
-          <div class="ig" style="margin-bottom:0"><div class="ilabel">วันคืนพัสดุ</div><div class="input">อังคาร 24 มิ.ย. 2569</div></div>
+          <div class="ctitle"><i class="ti ti-calendar-event"></i> สรุปช่วงการยืม</div>
+          <div class="summ" style="border-left-color:var(--crimson)">
+            <div class="srow"><span class="sl2">วันใช้งานจริง</span><span class="sv">อังคาร 23 มิ.ย. 2569</span></div>
+            <div class="srow"><span class="sl2">ล็อกขนส่ง/จัดเก็บ</span><span class="sv" style="color:#B45309">22 (รับ) – 24 (คืน) มิ.ย.</span></div>
+            <div class="srow"><span class="sl2">รวมวันที่กันไว้</span><span class="sv">3 วัน (22–24 มิ.ย.)</span></div>
+          </div>
         </div>
         <button class="btn btn-p" style="margin-top:14px">ถัดไป · การรับพัสดุ <i class="ti ti-arrow-right"></i></button>
       </div>
