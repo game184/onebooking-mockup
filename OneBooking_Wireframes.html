@@ -3,15 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One Booking — Wireframes (Responsive)</title>
+<title>One Booking — Mockup (Responsive)</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Kanit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="wf-kit.css">
-<script>if(new URLSearchParams(location.search).get("theme")==="mockup")document.write('<link rel="stylesheet" href="wf-theme-mockup.css">')</script>
+<script>if(new URLSearchParams(location.search).get("theme")!=="wireframe")document.write('<link rel="stylesheet" href="wf-theme-mockup.css">')</script>
 <style>
   .index{max-width:1080px;margin:0 auto;padding:32px 24px;font-family:'Sarabun',sans-serif}
-  .index h1{font-size:26px} .index h2{margin-top:28px;font-size:18px;border-bottom:1px solid #ccc;padding-bottom:6px}
-  .index ol{padding-left:22px} .index li{margin:4px 0} .index a{color:#1B2A5C}
-  .index .bp a{margin-right:10px;font-size:13px}
+  .index h1{font-size:26px;font-family:'Kanit',sans-serif;color:#C11558}
+  .index h2{margin-top:28px;font-size:18px;border-bottom:1px solid #ccc;padding-bottom:6px;font-family:'Kanit',sans-serif;color:#1B2A5C}
+  .index ol{padding-left:22px} .index li{margin:5px 0} .index a{color:#1B2A5C;font-weight:600;text-decoration:none}
+  .index a:hover{color:#C11558}
+  .index .en{color:#888;font-size:13px;font-weight:400}
+  /* ---- device viewer ---- */
+  .tb{display:flex;align-items:center;gap:16px;padding:11px 20px;background:#1B2A5C;color:#fff;position:sticky;top:0;z-index:20;font-family:'Kanit',sans-serif}
+  .tb .back{color:#fff;text-decoration:none;font-size:14px;display:inline-flex;align-items:center;gap:6px;opacity:.9}
+  .tb .back:hover{opacity:1}
+  .tb .ti{font-weight:600;font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seg{display:flex;background:rgba(255,255,255,.12);border-radius:10px;padding:3px;flex:none}
+  .seg button{border:none;background:transparent;color:#fff;padding:7px 15px;border-radius:8px;font-family:'Kanit',sans-serif;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .seg button:hover{background:rgba(255,255,255,.1)}
+  .seg button.on{background:#C11558}
+  .dim{font-size:11px;opacity:.7;margin-left:4px}
+  .stage{padding:26px 20px 40px;display:flex;justify-content:center;background:#EEF2F8;min-height:calc(100vh - 54px)}
+  .frameWrap{position:relative;box-shadow:0 14px 44px rgba(27,42,92,.22);border-radius:8px;overflow:hidden;background:#fff;border:1px solid #d7dfec}
+  #fr{border:none;transform-origin:top left;display:block;background:#fff}
 </style>
 </head>
 <body>
@@ -21,20 +36,54 @@
 (function(){
   const q = new URLSearchParams(location.search);
   const id = q.get('s');
+  const raw = q.get('raw');
   const app = document.getElementById('app');
   const S = WF.screens;
-  if (id) {
+  const themeQS = q.get('theme')==='wireframe' ? '&theme=wireframe' : '';
+
+  // --- raw: render only the screen (loaded inside the iframe) ---
+  if (id && raw) {
     const s = S.find(x => x.id === id);
-    if (!s) { app.innerHTML = '<p style="padding:24px">ไม่พบจอ ' + id + '</p>'; return; }
-    document.title = (s.g.no + ' ' + s.title + ' — One Booking Wireframe');
-    app.innerHTML = s.render();
+    app.innerHTML = s ? s.render() : '<p style="padding:24px">ไม่พบจอ '+id+'</p>';
     return;
   }
-  // index page
-  let html = '<div class="index"><h1>One Booking — Wireframe (Responsive)</h1><p>ต้นแบบโครงร่างหน้าจอ (Low-fidelity) ทั้งหมด ' + S.length + ' จอ · ย่อ/ขยายหน้าต่างเพื่อดูการจัดวางแบบ Desktop / Tablet / Mobile</p>';
+
+  // --- single screen viewer with device toggle ---
+  if (id) {
+    const s = S.find(x => x.id === id);
+    if (!s) { app.innerHTML = '<p style="padding:24px">ไม่พบจอ '+id+'</p>'; return; }
+    document.title = s.g.no + ' ' + s.title + ' — One Booking';
+    const DEV = { desktop:[1280,800,'🖥️','Desktop'], tablet:[768,1024,'📱','Tablet'], mobile:[390,844,'📲','Mobile'] };
+    app.innerHTML =
+      '<div class="tb">'
+      + '<a class="back" href="./' + (themeQS?('?theme=wireframe'):'') + '">← ทุกจอ (' + S.length + ')</a>'
+      + '<div class="ti">' + s.g.no + ' ' + s.title + '</div>'
+      + '<div class="seg">'
+      + Object.keys(DEV).map(k=>{const d=DEV[k];return '<button data-k="'+k+'" data-w="'+d[0]+'" data-h="'+d[1]+'">'+d[2]+' '+d[3]+'<span class="dim">'+d[0]+'</span></button>';}).join('')
+      + '</div></div>'
+      + '<div class="stage"><div class="frameWrap"><iframe id="fr" src="?s='+s.id+'&raw=1'+themeQS+'"></iframe></div></div>';
+    const stage=app.querySelector('.stage'), wrap=app.querySelector('.frameWrap'), fr=app.querySelector('#fr');
+    const btns=[...app.querySelectorAll('.seg button')];
+    let curW=1280, curH=800;
+    function apply(){
+      fr.style.width=curW+'px'; fr.style.height=curH+'px';
+      const avail=Math.max(280, stage.clientWidth-8);
+      const scale=Math.min(1, avail/curW);
+      fr.style.transform='scale('+scale+')';
+      wrap.style.width=(curW*scale)+'px'; wrap.style.height=(curH*scale)+'px';
+    }
+    btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');curW=+b.dataset.w;curH=+b.dataset.h;apply();});
+    btns[0].classList.add('on'); apply();
+    window.addEventListener('resize', apply);
+    return;
+  }
+
+  // --- index ---
+  let html = '<div class="index"><h1>One Booking — Mockup (Responsive)</h1>'
+    + '<p>ตัวอย่างหน้าจอจริง (Mockup) ทั้งหมด ' + S.length + ' จอ · กดเข้าแต่ละจอแล้ว<b>สลับดู Desktop / Tablet / Mobile</b> ได้ด้วยปุ่มด้านบน</p>';
   WF.groups.forEach(g => {
-    html += '<h2>' + g.no + ' ' + g.name + ' <small style="font-weight:400;color:#666">(สอดคล้องข้อ ' + g.tor + ' ของ TOR)</small></h2><ol>';
-    S.filter(s => s.g === g).forEach(s => { html += '<li><a href="?s=' + s.id + '">' + s.title + '</a> <a href="?s=' + s.id + '&theme=mockup" style="font-size:12px">[mockup]</a> <span style="color:#888;font-size:13px">' + s.en + '</span></li>'; });
+    html += '<h2>' + g.no + ' ' + g.name + ' <small style="font-weight:400;color:#666;font-size:13px">(สอดคล้องข้อ ' + g.tor + ' ของ TOR)</small></h2><ol>';
+    S.filter(s => s.g === g).forEach(s => { html += '<li><a href="?s=' + s.id + themeQS + '">' + s.title + '</a> <span class="en">' + s.en + '</span></li>'; });
     html += '</ol>';
   });
   html += '</div>';
